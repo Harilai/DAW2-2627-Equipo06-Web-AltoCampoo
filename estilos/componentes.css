@@ -1,0 +1,56 @@
+/* Cargar después de UNA paleta. Android nativo utiliza XML. */
+body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+.tarjeta {
+    background: var(--color-superficie);
+    padding: 1.25rem;
+    border-radius: .75rem;
+}
+
+.boton {
+    background: var(--color-principal);
+    color: var(--color-sobre-principal);
+    border: 2px solid var(--color-principal);
+    padding: .8rem 1.2rem;
+    min-height: 48px;
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: var(--color-principal);
+    text-decoration: underline;
+}
+
+.secundario {
+    color: var(--color-secundario);
+}
+
+input,
+select,
+textarea {
+    border: 2px solid var(--color-borde);
+    color: var(--color-texto);
+    background: var(--color-superficie);
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-texto);
+    outline-offset: 4px;
+}
+
+.error {
+    color: var(--color-error);
+}
+
+.aviso {
+    color: var(--color-aviso);
+}
+
+.exito {
+    color: var(--color-exito);
+}

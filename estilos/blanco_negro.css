@@ -1,0 +1,16 @@
+/* Cargar una sola paleta. */
+:root {
+  --color-marca: #222222;
+  --color-principal: #222222;
+  --color-oscuro: #000000;
+  --color-acento: #E5E5E5;
+  --color-fondo: #F5F5F5;
+  --color-superficie: #FFFFFF;
+  --color-texto: #171717;
+  --color-secundario: #4D4D4D;
+  --color-borde: #737373;
+  --color-error: #222222;
+  --color-aviso: #222222;
+  --color-exito: #222222;
+  --color-sobre-principal: #FFFFFF;
+}

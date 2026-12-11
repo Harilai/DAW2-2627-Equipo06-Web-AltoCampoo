@@ -1,0 +1,260 @@
+{
+  "verde": [
+    {
+      "uso": "Botón: blanco / principal",
+      "frente": "#FFFFFF",
+      "fondo": "#236B3C",
+      "ratio": 6.482,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Cabecera: blanco / oscuro",
+      "frente": "#FFFFFF",
+      "fondo": "#004B44",
+      "ratio": 10.048,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / fondo",
+      "frente": "#182B21",
+      "fondo": "#F3F8F3",
+      "ratio": 13.889,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / tarjeta",
+      "frente": "#182B21",
+      "fondo": "#FFFFFF",
+      "ratio": 14.932,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Secundario / tarjeta",
+      "frente": "#465A4D",
+      "fondo": "#FFFFFF",
+      "ratio": 7.42,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / acento",
+      "frente": "#182B21",
+      "fondo": "#85C65F",
+      "ratio": 7.281,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Enlace / tarjeta",
+      "frente": "#236B3C",
+      "fondo": "#FFFFFF",
+      "ratio": 6.482,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Error / tarjeta",
+      "frente": "#A4262C",
+      "fondo": "#FFFFFF",
+      "ratio": 7.261,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Aviso / tarjeta",
+      "frente": "#765000",
+      "fondo": "#FFFFFF",
+      "ratio": 7.197,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Éxito / tarjeta",
+      "frente": "#236B3C",
+      "fondo": "#FFFFFF",
+      "ratio": 6.482,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Borde / tarjeta",
+      "frente": "#62766A",
+      "fondo": "#FFFFFF",
+      "ratio": 4.862,
+      "minimo": 3
+    },
+    {
+      "uso": "Borde / fondo",
+      "frente": "#62766A",
+      "fondo": "#F3F8F3",
+      "ratio": 4.523,
+      "minimo": 3
+    }
+  ],
+  "azul": [
+    {
+      "uso": "Botón: blanco / principal",
+      "frente": "#FFFFFF",
+      "fondo": "#1074BC",
+      "ratio": 4.945,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Cabecera: blanco / oscuro",
+      "frente": "#FFFFFF",
+      "fondo": "#084C80",
+      "ratio": 8.914,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / fondo",
+      "frente": "#172B3A",
+      "fondo": "#F2F7FC",
+      "ratio": 13.503,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / tarjeta",
+      "frente": "#172B3A",
+      "fondo": "#FFFFFF",
+      "ratio": 14.552,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Secundario / tarjeta",
+      "frente": "#435A6C",
+      "fondo": "#FFFFFF",
+      "ratio": 7.198,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / acento",
+      "frente": "#172B3A",
+      "fondo": "#D9ECFA",
+      "ratio": 12.008,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Enlace / tarjeta",
+      "frente": "#1074BC",
+      "fondo": "#FFFFFF",
+      "ratio": 4.945,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Error / tarjeta",
+      "frente": "#A4262C",
+      "fondo": "#FFFFFF",
+      "ratio": 7.261,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Aviso / tarjeta",
+      "frente": "#765000",
+      "fondo": "#FFFFFF",
+      "ratio": 7.197,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Éxito / tarjeta",
+      "frente": "#236B3C",
+      "fondo": "#FFFFFF",
+      "ratio": 6.482,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Borde / tarjeta",
+      "frente": "#62788A",
+      "fondo": "#FFFFFF",
+      "ratio": 4.592,
+      "minimo": 3
+    },
+    {
+      "uso": "Borde / fondo",
+      "frente": "#62788A",
+      "fondo": "#F2F7FC",
+      "ratio": 4.261,
+      "minimo": 3
+    }
+  ],
+  "blanco_negro": [
+    {
+      "uso": "Botón: blanco / principal",
+      "frente": "#FFFFFF",
+      "fondo": "#222222",
+      "ratio": 15.91,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Cabecera: blanco / oscuro",
+      "frente": "#FFFFFF",
+      "fondo": "#000000",
+      "ratio": 21.0,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / fondo",
+      "frente": "#171717",
+      "fondo": "#F5F5F5",
+      "ratio": 16.444,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / tarjeta",
+      "frente": "#171717",
+      "fondo": "#FFFFFF",
+      "ratio": 17.928,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Secundario / tarjeta",
+      "frente": "#4D4D4D",
+      "fondo": "#FFFFFF",
+      "ratio": 8.453,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Texto / acento",
+      "frente": "#171717",
+      "fondo": "#E5E5E5",
+      "ratio": 14.232,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Enlace / tarjeta",
+      "frente": "#222222",
+      "fondo": "#FFFFFF",
+      "ratio": 15.91,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Error / tarjeta",
+      "frente": "#222222",
+      "fondo": "#FFFFFF",
+      "ratio": 15.91,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Aviso / tarjeta",
+      "frente": "#222222",
+      "fondo": "#FFFFFF",
+      "ratio": 15.91,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Éxito / tarjeta",
+      "frente": "#222222",
+      "fondo": "#FFFFFF",
+      "ratio": 15.91,
+      "minimo": 4.5
+    },
+    {
+      "uso": "Borde / tarjeta",
+      "frente": "#737373",
+      "fondo": "#FFFFFF",
+      "ratio": 4.742,
+      "minimo": 3
+    },
+    {
+      "uso": "Borde / fondo",
+      "frente": "#737373",
+      "fondo": "#F5F5F5",
+      "ratio": 4.349,
+      "minimo": 3
+    }
+  ]
+}

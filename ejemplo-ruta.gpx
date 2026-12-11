@@ -1,0 +1,188 @@
+<?xml version="1.0"?>
+<gpx version="1.1" xmlns="http://www.topografix.com/GPX/1.1">
+    <trk>
+        <name>x</name>
+        <trkseg>
+            <trkpt lat="43.000000" lon="-4.380000">
+                <ele>1650</ele>
+            </trkpt>
+            <trkpt lat="43.000400" lon="-4.379668">
+                <ele>1655</ele>
+            </trkpt>
+            <trkpt lat="43.000800" lon="-4.379346">
+                <ele>1660</ele>
+            </trkpt>
+            <trkpt lat="43.001200" lon="-4.379041">
+                <ele>1665</ele>
+            </trkpt>
+            <trkpt lat="43.001600" lon="-4.378763">
+                <ele>1670</ele>
+            </trkpt>
+            <trkpt lat="43.002000" lon="-4.378520">
+                <ele>1675</ele>
+            </trkpt>
+            <trkpt lat="43.002400" lon="-4.378317">
+                <ele>1680</ele>
+            </trkpt>
+            <trkpt lat="43.002800" lon="-4.378161">
+                <ele>1685</ele>
+            </trkpt>
+            <trkpt lat="43.003200" lon="-4.378056">
+                <ele>1690</ele>
+            </trkpt>
+            <trkpt lat="43.003600" lon="-4.378005">
+                <ele>1695</ele>
+            </trkpt>
+            <trkpt lat="43.004000" lon="-4.378009">
+                <ele>1700</ele>
+            </trkpt>
+            <trkpt lat="43.004400" lon="-4.378069">
+                <ele>1705</ele>
+            </trkpt>
+            <trkpt lat="43.004800" lon="-4.378181">
+                <ele>1710</ele>
+            </trkpt>
+            <trkpt lat="43.005200" lon="-4.378345">
+                <ele>1715</ele>
+            </trkpt>
+            <trkpt lat="43.005600" lon="-4.378554">
+                <ele>1720</ele>
+            </trkpt>
+            <trkpt lat="43.006000" lon="-4.378803">
+                <ele>1725</ele>
+            </trkpt>
+            <trkpt lat="43.006400" lon="-4.379085">
+                <ele>1730</ele>
+            </trkpt>
+            <trkpt lat="43.006800" lon="-4.379393">
+                <ele>1735</ele>
+            </trkpt>
+            <trkpt lat="43.007200" lon="-4.379718">
+                <ele>1740</ele>
+            </trkpt>
+            <trkpt lat="43.007600" lon="-4.380050">
+                <ele>1745</ele>
+            </trkpt>
+            <trkpt lat="43.008000" lon="-4.380381">
+                <ele>1750</ele>
+            </trkpt>
+            <trkpt lat="43.008400" lon="-4.380702">
+                <ele>1755</ele>
+            </trkpt>
+            <trkpt lat="43.008800" lon="-4.381003">
+                <ele>1760</ele>
+            </trkpt>
+            <trkpt lat="43.009200" lon="-4.381276">
+                <ele>1765</ele>
+            </trkpt>
+            <trkpt lat="43.009600" lon="-4.381514">
+                <ele>1770</ele>
+            </trkpt>
+            <trkpt lat="43.010000" lon="-4.381710">
+                <ele>1775</ele>
+            </trkpt>
+            <trkpt lat="43.010400" lon="-4.381858">
+                <ele>1780</ele>
+            </trkpt>
+            <trkpt lat="43.010800" lon="-4.381955">
+                <ele>1785</ele>
+            </trkpt>
+            <trkpt lat="43.011200" lon="-4.381998">
+                <ele>1790</ele>
+            </trkpt>
+            <trkpt lat="43.011600" lon="-4.381985">
+                <ele>1795</ele>
+            </trkpt>
+            <trkpt lat="43.012000" lon="-4.381918">
+                <ele>1800</ele>
+            </trkpt>
+            <trkpt lat="43.012400" lon="-4.381797">
+                <ele>1805</ele>
+            </trkpt>
+            <trkpt lat="43.012800" lon="-4.381627">
+                <ele>1810</ele>
+            </trkpt>
+            <trkpt lat="43.013200" lon="-4.381411">
+                <ele>1815</ele>
+            </trkpt>
+            <trkpt lat="43.013600" lon="-4.381156">
+                <ele>1820</ele>
+            </trkpt>
+            <trkpt lat="43.014000" lon="-4.380870">
+                <ele>1825</ele>
+            </trkpt>
+            <trkpt lat="43.014400" lon="-4.380559">
+                <ele>1830</ele>
+            </trkpt>
+            <trkpt lat="43.014800" lon="-4.380233">
+                <ele>1835</ele>
+            </trkpt>
+            <trkpt lat="43.015200" lon="-4.379900">
+                <ele>1840</ele>
+            </trkpt>
+            <trkpt lat="43.015600" lon="-4.379570">
+                <ele>1845</ele>
+            </trkpt>
+            <trkpt lat="43.016000" lon="-4.379252">
+                <ele>1850</ele>
+            </trkpt>
+            <trkpt lat="43.016400" lon="-4.378954">
+                <ele>1855</ele>
+            </trkpt>
+            <trkpt lat="43.016800" lon="-4.378686">
+                <ele>1860</ele>
+            </trkpt>
+            <trkpt lat="43.017200" lon="-4.378454">
+                <ele>1865</ele>
+            </trkpt>
+            <trkpt lat="43.017600" lon="-4.378265">
+                <ele>1870</ele>
+            </trkpt>
+            <trkpt lat="43.018000" lon="-4.378124">
+                <ele>1875</ele>
+            </trkpt>
+            <trkpt lat="43.018400" lon="-4.378035">
+                <ele>1880</ele>
+            </trkpt>
+            <trkpt lat="43.018800" lon="-4.378000">
+                <ele>1885</ele>
+            </trkpt>
+            <trkpt lat="43.019200" lon="-4.378021">
+                <ele>1890</ele>
+            </trkpt>
+            <trkpt lat="43.019600" lon="-4.378097">
+                <ele>1895</ele>
+            </trkpt>
+            <trkpt lat="43.020000" lon="-4.378225">
+                <ele>1900</ele>
+            </trkpt>
+            <trkpt lat="43.020400" lon="-4.378403">
+                <ele>1905</ele>
+            </trkpt>
+            <trkpt lat="43.020800" lon="-4.378625">
+                <ele>1910</ele>
+            </trkpt>
+            <trkpt lat="43.021200" lon="-4.378885">
+                <ele>1915</ele>
+            </trkpt>
+            <trkpt lat="43.021600" lon="-4.379176">
+                <ele>1920</ele>
+            </trkpt>
+            <trkpt lat="43.022000" lon="-4.379489">
+                <ele>1925</ele>
+            </trkpt>
+            <trkpt lat="43.022400" lon="-4.379817">
+                <ele>1930</ele>
+            </trkpt>
+            <trkpt lat="43.022800" lon="-4.380150">
+                <ele>1935</ele>
+            </trkpt>
+            <trkpt lat="43.023200" lon="-4.380479">
+                <ele>1940</ele>
+            </trkpt>
+            <trkpt lat="43.023600" lon="-4.380795">
+                <ele>1945</ele>
+            </trkpt>
+        </trkseg>
+    </trk>
+</gpx>

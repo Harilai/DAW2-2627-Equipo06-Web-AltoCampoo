@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_marca">#349A57</color>
+    <color name="color_principal">#236B3C</color>
+    <color name="color_oscuro">#004B44</color>
+    <color name="color_acento">#85C65F</color>
+    <color name="color_fondo">#F3F8F3</color>
+    <color name="color_superficie">#FFFFFF</color>
+    <color name="color_texto">#182B21</color>
+    <color name="color_secundario">#465A4D</color>
+    <color name="color_borde">#62766A</color>
+    <color name="color_error">#A4262C</color>
+    <color name="color_aviso">#765000</color>
+    <color name="color_exito">#236B3C</color>
+    <color name="color_sobre_principal">#FFFFFF</color>
+</resources>

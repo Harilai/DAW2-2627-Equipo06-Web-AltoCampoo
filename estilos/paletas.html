@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Paletas y logotipos · Alto Campoo</title>
+    <style>
+        body {
+            font: 17px/1.65 system-ui, Arial, sans-serif;
+            background: #edf3f6;
+            color: #172f40;
+            margin: 0
+        }
+
+        main {
+            max-width: 1160px;
+            margin: auto;
+            padding: 28px
+        }
+
+        header,
+        section {
+            background: #fff;
+            padding: 28px;
+            margin-bottom: 24px;
+            border-radius: 9px
+        }
+
+        header {
+            border-top: 8px solid #175d83
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            color: #124a6c
+        }
+
+        h3 {
+            font-size: 1.1rem
+        }
+
+        a {
+            color: #065182;
+            overflow-wrap: anywhere
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #a74a00;
+            outline-offset: 3px
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 4px 15px 4px 0
+        }
+
+        .scroll,
+        .diagram {
+            overflow-x: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: .92rem
+        }
+
+        caption {
+            text-align: left;
+            font-weight: bold;
+            padding: 12px 0
+        }
+
+        th,
+        td {
+            border: 1px solid #bed0da;
+            padding: 11px;
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            background: #e8f1f6
+        }
+
+        li {
+            margin: 9px 0
+        }
+
+        pre {
+            overflow-x: auto;
+            background: #eff4f7;
+            padding: 18px;
+            border-left: 4px solid #245f7e;
+            font: 14px/1.65 Consolas, monospace
+        }
+
+        code {
+            overflow-wrap: normal
+        }
+
+        figure {
+            margin: 20px 0;
+            border: 1px solid #bed0da
+        }
+
+        figcaption {
+            padding: 12px;
+            background: #e8f1f6;
+            font-size: .9rem
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
+        .diagram svg {
+            min-width: 950px
+        }
+
+        .card {
+            border: 1px solid #bdcfd9;
+            border-left: 5px solid #216486;
+            padding: 18px;
+            margin: 18px 0;
+            break-inside: avoid
+        }
+
+        .accept {
+            background: #edf6f1;
+            padding: 12px
+        }
+
+        details {
+            margin: 16px 0;
+            border: 1px solid #c3d3dd;
+            padding: 12px
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold
+        }
+
+        @media(max-width:700px) {
+            main {
+                padding: 10px
+            }
+
+            header,
+            section {
+                padding: 17px
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                font: 10pt/1.4 Arial
+            }
+
+            main {
+                padding: 0
+            }
+
+            header,
+            section {
+                padding: 0;
+                border-radius: 0
+            }
+
+            h2,
+            h3 {
+                break-after: avoid
+            }
+
+            figure,
+            .card {
+                break-inside: avoid
+            }
+
+            .diagram svg {
+                min-width: 0
+            }
+
+            nav {
+                display: none
+            }
+
+            pre {
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                font-size: 8pt
+            }
+
+            details {
+                break-inside: avoid
+            }
+        }
+
+        .swatch {
+            display: inline-block;
+            width: 32px;
+            height: 24px;
+            border: 1px solid #555;
+            vertical-align: middle;
+            margin-right: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <p><a href="../memoria_proyecto_app.html#identidad">← Volver a la memoria</a></p>
+            <h1>Logotipos y paletas para la app</h1>
+            <p>Tres alternativas visuales. Elegir una y aplicarla de forma consistente; no es obligatorio implementar un
+                selector de temas.</p>
+            <nav><a href="#verde">Verde</a> · <a href="#azul">Azul</a> · <a href="#blanco_negro">Blanco y negro</a> · <a
+                    href="#integracion">Cómo usarlas</a></nav>
+        </header>
+        <section>
+            <h2>Identidad obligatoria</h2>
+            <p>La app debe utilizar los logotipos facilitados en imagenes. Colocar el elegido en la pantalla inicial o
+                cabecera y en «Acerca de». Mantener proporciones, colores y legibilidad; no deformar, recolorear ni
+                imitar. Evitar repetirlo en cada fila. Si acompaña al nombre visible, evitar lectura duplicada con
+                TalkBack; si actúa como enlace, darle una etiqueta de acción clara en ES/EN.</p>
+            <p>El PDF <strong>altocampoo azul.pdf</strong> contiene los logos verde, azul y blanco. Los colores se han
+                muestreado de su renderizado RGB: son una referencia digital derivada, no un manual oficial. El original
+                utiliza CMYK y otras conversiones pueden variar. Los PNG verde y azul exportan las zonas originales sin
+                recolorear; el logo negro es copia del JPEG aportado y se conserva el PDF blanco con su fondo. Los tonos
+                complementarios de interfaz son una propuesta.</p>
+            <p><a href="logo_verde.png">Logo verde</a> · <a href="logo_azul.png">Logo azul</a> · <a
+                    href="logo_negro.jpeg">Logo negro</a> · <a href="logo_blanco_original.pdf">Logo blanco original</a>
+            </p>
+        </section>
+        <section id="verde">
+            <h2>Verde · naturaleza</h2>
+            <p>El verde del nombre es <strong>#349A57</strong>; el símbolo también contiene <strong>#004B44</strong> y
+                <strong>#85C65F</strong>. Blanco sobre el verde de marca da 3.56:1; para botones se propone #236B3C, más
+                oscuro. El verde claro se reserva para decoración o fondos con texto oscuro.</p>
+            <p><a href="verde.css">CSS</a> · <a href="colors_verde.xml">Colores XML para Android</a></p>
+            <figure><img style="width:100%;height:auto" src="ejemplo_verde.png"
+                    alt="Maqueta con paleta Verde · naturaleza: logo original, tarjeta de ruta, botón y estados escritos.">
+                <figcaption>Ejemplo visual con datos ficticios; no es una captura de una app implementada.</figcaption>
+            </figure>
+            <div class="scroll">
+                <table>
+                    <caption>Colores y funciones</caption>
+                    <thead>
+                        <tr>
+                            <th>Uso</th>
+                            <th>Recurso</th>
+                            <th>Color</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Identidad; comprobar contraste antes de usar como texto</td>
+                            <td>marca</td>
+                            <td><span class="swatch" style="background:#349A57"></span><code>#349A57</code></td>
+                        </tr>
+                        <tr>
+                            <td>Botones con texto blanco, enlaces y selección</td>
+                            <td>principal</td>
+                            <td><span class="swatch" style="background:#236B3C"></span><code>#236B3C</code></td>
+                        </tr>
+                        <tr>
+                            <td>Cabeceras con texto blanco</td>
+                            <td>oscuro</td>
+                            <td><span class="swatch" style="background:#004B44"></span><code>#004B44</code></td>
+                        </tr>
+                        <tr>
+                            <td>Decoración o superficie con texto oscuro</td>
+                            <td>acento</td>
+                            <td><span class="swatch" style="background:#85C65F"></span><code>#85C65F</code></td>
+                        </tr>
+                        <tr>
+                            <td>Fondo general</td>
+                            <td>fondo</td>
+                            <td><span class="swatch" style="background:#F3F8F3"></span><code>#F3F8F3</code></td>
+                        </tr>
+                        <tr>
+                            <td>Tarjetas y lectura</td>
+                            <td>superficie</td>
+                            <td><span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code></td>
+                        </tr>
+                        <tr>
+                            <td>Texto principal</td>
+                            <td>texto</td>
+                            <td><span class="swatch" style="background:#182B21"></span><code>#182B21</code></td>
+                        </tr>
+                        <tr>
+                            <td>Texto secundario</td>
+                            <td>secundario</td>
+                            <td><span class="swatch" style="background:#465A4D"></span><code>#465A4D</code></td>
+                        </tr>
+                        <tr>
+                            <td>Contornos de controles</td>
+                            <td>borde</td>
+                            <td><span class="swatch" style="background:#62766A"></span><code>#62766A</code></td>
+                        </tr>
+                        <tr>
+                            <td>Error: añadir mensaje e icono</td>
+                            <td>error</td>
+                            <td><span class="swatch" style="background:#A4262C"></span><code>#A4262C</code></td>
+                        </tr>
+                        <tr>
+                            <td>Aviso: añadir mensaje e icono</td>
+                            <td>aviso</td>
+                            <td><span class="swatch" style="background:#765000"></span><code>#765000</code></td>
+                        </tr>
+                        <tr>
+                            <td>Confirmación: añadir mensaje e icono</td>
+                            <td>exito</td>
+                            <td><span class="swatch" style="background:#236B3C"></span><code>#236B3C</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <details>
+                <summary>Contrastes calculados</summary>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Combinación</th>
+                                <th>Relación</th>
+                                <th>Mínimo aplicado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Botón: blanco / principal</td>
+                                <td>6.482:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Cabecera: blanco / oscuro</td>
+                                <td>10.048:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / fondo</td>
+                                <td>13.889:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / tarjeta</td>
+                                <td>14.932:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Secundario / tarjeta</td>
+                                <td>7.42:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / acento</td>
+                                <td>7.281:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Enlace / tarjeta</td>
+                                <td>6.482:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Error / tarjeta</td>
+                                <td>7.261:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Aviso / tarjeta</td>
+                                <td>7.197:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Éxito / tarjeta</td>
+                                <td>6.482:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Borde / tarjeta</td>
+                                <td>4.862:1</td>
+                                <td>3:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Borde / fondo</td>
+                                <td>4.523:1</td>
+                                <td>3:1 · Cumple</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+        <section id="azul">
+            <h2>Azul · montaña</h2>
+            <p>El azul extraído es <strong>#1074BC</strong>. Puede utilizarse con texto blanco en botones.</p>
+            <p><a href="azul.css">CSS</a> · <a href="colors_azul.xml">Colores XML para Android</a></p>
+            <figure><img style="width:100%;height:auto" src="ejemplo_azul.png"
+                    alt="Maqueta con paleta Azul · montaña: logo original, tarjeta de ruta, botón y estados escritos.">
+                <figcaption>Ejemplo visual con datos ficticios; no es una captura de una app implementada.</figcaption>
+            </figure>
+            <div class="scroll">
+                <table>
+                    <caption>Colores y funciones</caption>
+                    <thead>
+                        <tr>
+                            <th>Uso</th>
+                            <th>Recurso</th>
+                            <th>Color</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Identidad; comprobar contraste antes de usar como texto</td>
+                            <td>marca</td>
+                            <td><span class="swatch" style="background:#1074BC"></span><code>#1074BC</code></td>
+                        </tr>
+                        <tr>
+                            <td>Botones con texto blanco, enlaces y selección</td>
+                            <td>principal</td>
+                            <td><span class="swatch" style="background:#1074BC"></span><code>#1074BC</code></td>
+                        </tr>
+                        <tr>
+                            <td>Cabeceras con texto blanco</td>
+                            <td>oscuro</td>
+                            <td><span class="swatch" style="background:#084C80"></span><code>#084C80</code></td>
+                        </tr>
+                        <tr>
+                            <td>Decoración o superficie con texto oscuro</td>
+                            <td>acento</td>
+                            <td><span class="swatch" style="background:#D9ECFA"></span><code>#D9ECFA</code></td>
+                        </tr>
+                        <tr>
+                            <td>Fondo general</td>
+                            <td>fondo</td>
+                            <td><span class="swatch" style="background:#F2F7FC"></span><code>#F2F7FC</code></td>
+                        </tr>
+                        <tr>
+                            <td>Tarjetas y lectura</td>
+                            <td>superficie</td>
+                            <td><span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code></td>
+                        </tr>
+                        <tr>
+                            <td>Texto principal</td>
+                            <td>texto</td>
+                            <td><span class="swatch" style="background:#172B3A"></span><code>#172B3A</code></td>
+                        </tr>
+                        <tr>
+                            <td>Texto secundario</td>
+                            <td>secundario</td>
+                            <td><span class="swatch" style="background:#435A6C"></span><code>#435A6C</code></td>
+                        </tr>
+                        <tr>
+                            <td>Contornos de controles</td>
+                            <td>borde</td>
+                            <td><span class="swatch" style="background:#62788A"></span><code>#62788A</code></td>
+                        </tr>
+                        <tr>
+                            <td>Error: añadir mensaje e icono</td>
+                            <td>error</td>
+                            <td><span class="swatch" style="background:#A4262C"></span><code>#A4262C</code></td>
+                        </tr>
+                        <tr>
+                            <td>Aviso: añadir mensaje e icono</td>
+                            <td>aviso</td>
+                            <td><span class="swatch" style="background:#765000"></span><code>#765000</code></td>
+                        </tr>
+                        <tr>
+                            <td>Confirmación: añadir mensaje e icono</td>
+                            <td>exito</td>
+                            <td><span class="swatch" style="background:#236B3C"></span><code>#236B3C</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <details>
+                <summary>Contrastes calculados</summary>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Combinación</th>
+                                <th>Relación</th>
+                                <th>Mínimo aplicado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Botón: blanco / principal</td>
+                                <td>4.945:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Cabecera: blanco / oscuro</td>
+                                <td>8.914:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / fondo</td>
+                                <td>13.503:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / tarjeta</td>
+                                <td>14.552:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Secundario / tarjeta</td>
+                                <td>7.198:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / acento</td>
+                                <td>12.008:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Enlace / tarjeta</td>
+                                <td>4.945:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Error / tarjeta</td>
+                                <td>7.261:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Aviso / tarjeta</td>
+                                <td>7.197:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Éxito / tarjeta</td>
+                                <td>6.482:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Borde / tarjeta</td>
+                                <td>4.592:1</td>
+                                <td>3:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Borde / fondo</td>
+                                <td>4.261:1</td>
+                                <td>3:1 · Cumple</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+        <section id="blanco_negro">
+            <h2>Blanco y negro · esencial</h2>
+            <p>Solo grises, blanco y negro. Error, aviso y confirmación se distinguen mediante mensajes e iconos aunque
+                compartan color. El PDF del logo blanco incluye su fondo oscuro: conservar ese conjunto si se utiliza.
+            </p>
+            <p><a href="blanco_negro.css">CSS</a> · <a href="colors_blanco_negro.xml">Colores XML para Android</a></p>
+            <figure><img style="width:100%;height:auto" src="ejemplo_blanco_negro.png"
+                    alt="Maqueta con paleta Blanco y negro · esencial: logo original, tarjeta de ruta, botón y estados escritos.">
+                <figcaption>Ejemplo visual con datos ficticios; no es una captura de una app implementada.</figcaption>
+            </figure>
+            <div class="scroll">
+                <table>
+                    <caption>Colores y funciones</caption>
+                    <thead>
+                        <tr>
+                            <th>Uso</th>
+                            <th>Recurso</th>
+                            <th>Color</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Identidad; comprobar contraste antes de usar como texto</td>
+                            <td>marca</td>
+                            <td><span class="swatch" style="background:#222222"></span><code>#222222</code></td>
+                        </tr>
+                        <tr>
+                            <td>Botones con texto blanco, enlaces y selección</td>
+                            <td>principal</td>
+                            <td><span class="swatch" style="background:#222222"></span><code>#222222</code></td>
+                        </tr>
+                        <tr>
+                            <td>Cabeceras con texto blanco</td>
+                            <td>oscuro</td>
+                            <td><span class="swatch" style="background:#000000"></span><code>#000000</code></td>
+                        </tr>
+                        <tr>
+                            <td>Decoración o superficie con texto oscuro</td>
+                            <td>acento</td>
+                            <td><span class="swatch" style="background:#E5E5E5"></span><code>#E5E5E5</code></td>
+                        </tr>
+                        <tr>
+                            <td>Fondo general</td>
+                            <td>fondo</td>
+                            <td><span class="swatch" style="background:#F5F5F5"></span><code>#F5F5F5</code></td>
+                        </tr>
+                        <tr>
+                            <td>Tarjetas y lectura</td>
+                            <td>superficie</td>
+                            <td><span class="swatch" style="background:#FFFFFF"></span><code>#FFFFFF</code></td>
+                        </tr>
+                        <tr>
+                            <td>Texto principal</td>
+                            <td>texto</td>
+                            <td><span class="swatch" style="background:#171717"></span><code>#171717</code></td>
+                        </tr>
+                        <tr>
+                            <td>Texto secundario</td>
+                            <td>secundario</td>
+                            <td><span class="swatch" style="background:#4D4D4D"></span><code>#4D4D4D</code></td>
+                        </tr>
+                        <tr>
+                            <td>Contornos de controles</td>
+                            <td>borde</td>
+                            <td><span class="swatch" style="background:#737373"></span><code>#737373</code></td>
+                        </tr>
+                        <tr>
+                            <td>Error: añadir mensaje e icono</td>
+                            <td>error</td>
+                            <td><span class="swatch" style="background:#222222"></span><code>#222222</code></td>
+                        </tr>
+                        <tr>
+                            <td>Aviso: añadir mensaje e icono</td>
+                            <td>aviso</td>
+                            <td><span class="swatch" style="background:#222222"></span><code>#222222</code></td>
+                        </tr>
+                        <tr>
+                            <td>Confirmación: añadir mensaje e icono</td>
+                            <td>exito</td>
+                            <td><span class="swatch" style="background:#222222"></span><code>#222222</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <details>
+                <summary>Contrastes calculados</summary>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Combinación</th>
+                                <th>Relación</th>
+                                <th>Mínimo aplicado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Botón: blanco / principal</td>
+                                <td>15.91:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Cabecera: blanco / oscuro</td>
+                                <td>21.0:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / fondo</td>
+                                <td>16.444:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / tarjeta</td>
+                                <td>17.928:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Secundario / tarjeta</td>
+                                <td>8.453:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Texto / acento</td>
+                                <td>14.232:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Enlace / tarjeta</td>
+                                <td>15.91:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Error / tarjeta</td>
+                                <td>15.91:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Aviso / tarjeta</td>
+                                <td>15.91:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Éxito / tarjeta</td>
+                                <td>15.91:1</td>
+                                <td>4.5:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Borde / tarjeta</td>
+                                <td>4.742:1</td>
+                                <td>3:1 · Cumple</td>
+                            </tr>
+                            <tr>
+                                <td>Borde / fondo</td>
+                                <td>4.349:1</td>
+                                <td>3:1 · Cumple</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
+        <section id="integracion">
+            <h2>Cómo integrar los archivos</h2>
+            <h3>Android Studio: usar los XML</h3>
+            <p>Elegir colors_verde.xml, colors_azul.xml o colors_blanco_negro.xml. Copiar solo uno a
+                <code>app/src/main/res/values/colors.xml</code> o incorporar sus recursos al existente sin duplicarlos.
+                No copiar los tres juntos: sus nombres de recursos coinciden. Conservar los colores que ya utilice el
+                proyecto.</p>
+            <p>Usar <code>@color/color_principal</code> o <code>@color/color_texto</code> en las vistas. Asignar
+                colorPrimary, colorOnPrimary y colorSurface a los recursos adecuados desde el tema Material elegido;
+                revisar botones y estados deshabilitados. Los archivos no configuran un tema completo. Guardar el logo
+                con nombre en minúsculas en res/drawable, usar ImageView con fitCenter y conservar su proporción.</p>
+            <pre>&lt;TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/route_title"
+    android:textColor="@color/color_texto" /&gt;</pre>
+            <p>Ejemplo dentro de un layout que ya declare el espacio de nombres Android. Crear route_title en
+                values/strings.xml y values-en/strings.xml. CSS no se aplica a las vistas nativas Android.</p>
+            <h3>CSS: muestras y coordinación con la web</h3>
+            <p>Cargar una sola paleta y después <a href="componentes.css">componentes.css</a>. Todas utilizan los mismos
+                nombres de variables.</p>
+            <pre>&lt;link rel="stylesheet" href="estilos/verde.css"&gt;
+&lt;link rel="stylesheet" href="estilos/componentes.css"&gt;</pre>
+            <h3>Comprobar antes de cerrar la tarea</h3>
+            <p>Probar ES/EN, TalkBack, texto ampliado y escala de grises. Ningún estado o dificultad depende solo del
+                color. El mapa debe incluir símbolos, trazos y alternativa textual. Estas paletas son para tema claro;
+                si se añade modo oscuro, diseñar y comprobar valores propios en values-night. Evitar que un tema
+                automático mezcle colores claros con fondos oscuros.</p>
+            <p>Contrastes calculados con luminancia sRGB: mínimo 4,5:1 para texto normal y 3:1 para contornos
+                funcionales. No certifican toda la app: probar transparencias, imágenes, estados, mapas y nuevos
+                colores. Los logotipos se conservan como identidad; sus colores claros no se trasladan a textos
+                pequeños.</p>
+            <p>Referencias: <a href="https://developer.android.com/guide/topics/ui/accessibility/apps">Android:
+                    accesibilidad</a> · <a
+                    href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG: contraste</a> · <a
+                    href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">WCAG: uso del color</a>.</p>
+        </section>
+    </main>
+</body>
+
+</html>

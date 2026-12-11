@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alto Campoo · Rutas y reservas (prototipo)</title>
+  <meta name="description"
+    content="Prototipo estático de la aplicación de dinamización de la estación de Alto Campoo. Datos ficticios.">
+  <style>
+    /* ===== Variables (RNF-12): sustituir por la paleta de la estación (P-02) ===== */
+    :root {
+      --c-primary: #0b3c5d;
+      /* azul montaña */
+      --c-primary-dark: #072a42;
+      --c-secondary: #1b6b3a;
+      /* verde pradera */
+      --c-accent: #9a4a05;
+      /* naranja quemado (AA sobre blanco) */
+      --c-bg: #f3f6f8;
+      --c-surface: #ffffff;
+      --c-text: #14202b;
+      --c-muted: #46566a;
+      --c-border: #b9c5d0;
+      --c-danger: #a4171f;
+      --c-ok: #14602f;
+      --c-focus: #1d4ed8;
+      --c-focus-dark: #ffd23f;
+      --radius: 10px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      font-size: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--c-text);
+      background: var(--c-bg);
+      line-height: 1.55;
+      font-size: 1.0625rem
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      height: auto
+    }
+
+    a {
+      color: var(--c-primary);
+      text-decoration: underline;
+      text-underline-offset: .15em
+    }
+
+    a:hover {
+      color: var(--c-primary-dark);
+      text-decoration-thickness: .15em
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--c-focus);
+      outline-offset: 3px;
+      border-radius: 3px
+    }
+
+    header :focus-visible,
+    footer :focus-visible,
+    .skip:focus-visible {
+      outline-color: var(--c-focus-dark)
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      color: var(--c-primary-dark)
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      margin: .2em 0 .5em
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-top: 2rem
+    }
+
+    h3 {
+      font-size: 1.2rem
+    }
+
+    h1:focus {
+      outline: none
+    }
+
+    .skip {
+      position: absolute;
+      left: .5rem;
+      top: -4rem;
+      background: #fff;
+      color: #000;
+      padding: .7rem 1rem;
+      border-radius: 6px;
+      z-index: 100;
+      font-weight: 700
+    }
+
+    .skip:focus {
+      top: .5rem
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap
+    }
+
+    .demo-banner {
+      background: #fff4d6;
+      color: #3b2a00;
+      border-bottom: 2px solid #e0b100;
+      padding: .45rem 1rem;
+      font-size: .95rem;
+      text-align: center
+    }
+
+    .demo-banner a {
+      color: #3b2a00
+    }
+
+    header.site {
+      background: var(--c-primary);
+      color: #fff
+    }
+
+    .bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: .8rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem 1.2rem
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.25rem
+    }
+
+    .brand:hover {
+      color: #fff
+    }
+
+    .brand small {
+      display: block;
+      font-weight: 400;
+      font-size: .8rem;
+      opacity: .9
+    }
+
+    .spacer {
+      flex: 1
+    }
+
+    nav.main ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem
+    }
+
+    nav.main a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      padding: .55rem .6rem;
+      border-radius: 8px;
+      font-weight: 600
+    }
+
+    nav.main a:hover {
+      background: rgba(255, 255, 255, .16);
+      color: #fff
+    }
+
+    nav.main a[aria-current="page"] {
+      background: #fff;
+      color: var(--c-primary-dark)
+    }
+
+    .btn-menu {
+      display: none
+    }
+
+    .lang button {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      padding: .35rem .7rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px
+    }
+
+    .lang button:hover {
+      background: rgba(255, 255, 255, .16)
+    }
+
+    @media (max-width:760px) {
+      .btn-menu {
+        display: inline-block;
+        background: transparent;
+        color: #fff;
+        border: 2px solid #fff;
+        border-radius: 8px;
+        padding: .35rem .8rem;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        min-height: 44px
+      }
+
+      nav.main {
+        flex-basis: 100%;
+        display: none
+      }
+
+      nav.main.open {
+        display: block
+      }
+
+      nav.main ul {
+        flex-direction: column
+      }
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 3rem
+    }
+
+    footer.site {
+      background: var(--c-primary-dark);
+      color: #fff;
+      padding: 1.5rem 1rem;
+      margin-top: 2rem
+    }
+
+    footer.site .in {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem
+    }
+
+    footer.site a {
+      color: #fff
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--c-primary) 0%, #17597f 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      margin-bottom: 1.5rem
+    }
+
+    .hero h1 {
+      color: #fff;
+      margin-top: 0
+    }
+
+    .hero p {
+      max-width: 60ch;
+      font-size: 1.15rem
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      min-height: 44px;
+      padding: .6rem 1.1rem;
+      border-radius: 8px;
+      border: 2px solid var(--c-primary);
+      background: var(--c-primary);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    .btn:hover {
+      background: var(--c-primary-dark);
+      color: #fff
+    }
+
+    .btn.sec {
+      background: #fff;
+      color: var(--c-primary-dark)
+    }
+
+    .btn.sec:hover {
+      background: #e8eff5;
+      color: var(--c-primary-dark)
+    }
+
+    .btn.danger {
+      background: #fff;
+      color: var(--c-danger);
+      border-color: var(--c-danger)
+    }
+
+    .btn.danger:hover {
+      background: #fdecec
+    }
+
+    .btn[disabled],
+    .btn[aria-disabled="true"] {
+      opacity: .55;
+      cursor: not-allowed
+    }
+
+    .hero .btn {
+      background: #fff;
+      color: var(--c-primary-dark);
+      border-color: #fff
+    }
+
+    .hero .btn.sec {
+      background: transparent;
+      color: #fff;
+      border-color: #fff
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))
+    }
+
+    .card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card .body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      flex: 1
+    }
+
+    .card h2,
+    .card h3 {
+      margin: 0
+    }
+
+    .card h3 a {
+      text-decoration: none
+    }
+
+    .card h3 a:hover {
+      text-decoration: underline
+    }
+
+    .card .actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding-top: .5rem
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      padding: .15rem .6rem;
+      border-radius: 99px;
+      font-size: .88rem;
+      font-weight: 700;
+      border: 2px solid currentColor;
+      background: #fff
+    }
+
+    .b-pie {
+      color: #14602f
+    }
+
+    .b-caballo {
+      color: #7a3d00
+    }
+
+    .b-adaptada {
+      color: #0b4f8a
+    }
+
+    .b-bici {
+      color: #6b1f8a
+    }
+
+    .b-bird {
+      color: #0b5d57
+    }
+
+    .b-ev {
+      color: #7a3d00
+    }
+
+    .b-adap {
+      color: #0b4f8a
+    }
+
+    .b-restr {
+      color: #8a1c1c
+    }
+
+    .b-libre {
+      color: #2c4a2c
+    }
+
+    .b-ok {
+      color: var(--c-ok)
+    }
+
+    .b-full {
+      color: var(--c-danger)
+    }
+
+    .muted {
+      color: var(--c-muted)
+    }
+
+    .panel {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin-bottom: 1.2rem
+    }
+
+    .panel>h2:first-child,
+    .panel>h3:first-child {
+      margin-top: 0
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      align-items: flex-end
+    }
+
+    fieldset {
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      padding: .6rem 1rem .8rem;
+      margin: 0
+    }
+
+    legend {
+      font-weight: 700;
+      padding: 0 .4rem
+    }
+
+    label {
+      font-weight: 600
+    }
+
+    .opt {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-right: 1rem;
+      font-weight: 400;
+      min-height: 44px
+    }
+
+    .opt input {
+      width: 1.3rem;
+      height: 1.3rem
+    }
+
+    .field {
+      margin-bottom: 1rem
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: .25rem
+    }
+
+    input[type=text],
+    input[type=email],
+    input[type=tel],
+    input[type=number],
+    input[type=date],
+    input[type=time],
+    select,
+    textarea,
+    input[type=file] {
+      width: 100%;
+      max-width: 34rem;
+      min-height: 44px;
+      padding: .5rem .65rem;
+      font: inherit;
+      border: 2px solid #55687a;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--c-text)
+    }
+
+    textarea {
+      min-height: 6rem
+    }
+
+    [aria-invalid="true"] {
+      border-color: var(--c-danger);
+      background: #fff7f7
+    }
+
+    .hint {
+      color: var(--c-muted);
+      font-size: .93rem;
+      margin: .1rem 0 .3rem
+    }
+
+    .err {
+      color: var(--c-danger);
+      font-weight: 700;
+      margin: .25rem 0 0;
+      font-size: .95rem
+    }
+
+    .err:empty {
+      display: none
+    }
+
+    .err::before {
+      content: "⚠ "
+    }
+
+    .errsum {
+      border: 3px solid var(--c-danger);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1.2rem
+    }
+
+    .errsum h2 {
+      margin: 0 0 .4rem;
+      font-size: 1.15rem;
+      color: var(--c-danger)
+    }
+
+    .errsum:empty,
+    .errsum[hidden] {
+      display: none
+    }
+
+    .notice {
+      border-left: 6px solid var(--c-primary);
+      background: #e8f0f7;
+      padding: .8rem 1rem;
+      border-radius: 6px;
+      margin: 1rem 0
+    }
+
+    .notice.ok {
+      border-color: var(--c-ok);
+      background: #e6f4ea
+    }
+
+    .notice.warn {
+      border-color: #b26a00;
+      background: #fff4de
+    }
+
+    .notice.bad {
+      border-color: var(--c-danger);
+      background: #fdecec
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background: #fff
+    }
+
+    th,
+    td {
+      border: 1px solid var(--c-border);
+      padding: .55rem .7rem;
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #e8eff5
+    }
+
+    .tablewrap {
+      overflow-x: auto
+    }
+
+    .two {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      margin-bottom: 1.2rem
+    }
+
+    @media (min-width:860px) {
+      .two {
+        grid-template-columns: 1.1fr 1fr
+      }
+    }
+
+    .photo {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--c-border);
+      background: #dfe9f0
+    }
+
+    .photo svg {
+      display: block;
+      width: 100%
+    }
+
+    dl.facts {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: .3rem 1rem;
+      margin: .5rem 0
+    }
+
+    dl.facts dt {
+      font-weight: 700
+    }
+
+    dl.facts dd {
+      margin: 0
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1rem
+    }
+
+    .tabs button {
+      min-height: 44px
+    }
+
+    .hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden
+    }
+
+    dialog {
+      border: 3px solid var(--c-primary);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      max-width: 34rem;
+      width: calc(100% - 2rem)
+    }
+
+    dialog::backdrop {
+      background: rgba(7, 42, 66, .6)
+    }
+
+    dialog h2 {
+      margin-top: 0
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem
+    }
+
+    .breadcrumb ol {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 .5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem
+    }
+
+    .breadcrumb li+li::before {
+      content: "›";
+      margin-right: .4rem;
+      color: var(--c-muted)
+    }
+
+    .todo {
+      border: 2px dashed var(--c-accent);
+      background: #fff8ef;
+      border-radius: var(--radius);
+      padding: 1rem
+    }
+
+    .ag-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem;
+      display: grid;
+      gap: .8rem
+    }
+
+    .ag-item {
+      display: flex;
+      gap: 1rem;
+      background: #fff;
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      padding: 1rem
+    }
+
+    .ag-time {
+      font-weight: 800;
+      min-width: 4.5rem;
+      color: var(--c-primary-dark)
+    }
+
+    .ag-item h3 {
+      margin: .2rem 0
+    }
+
+    .ag-item p {
+      margin: .3rem 0
+    }
+
+    .trk {
+      display: block;
+      width: 100%;
+      background: #eef3f6;
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius)
+    }
+
+    .mapbox {
+      margin: .5rem 0 1rem
+    }
+
+    .map-live {
+      width: 100%;
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      position: relative;
+      z-index: 0
+    }
+
+    .ac-pin span {
+      display: flex;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 3px solid var(--c-primary);
+      font-size: 16px;
+      font-weight: 700;
+      color: #14202b;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .4)
+    }
+
+    .ac-pin-bird span {
+      border-color: #0b5d57
+    }
+
+    .ac-pin-route span {
+      border-color: #9a4a05
+    }
+
+    .leaflet-marker-icon:focus-visible {
+      outline: 3px solid var(--c-focus);
+      outline-offset: 2px;
+      border-radius: 50%
+    }
+
+    .mono {
+      font-family: ui-monospace, Consolas, monospace
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+
+    @media (forced-colors:active) {
+
+      .badge,
+      .btn {
+        border: 2px solid ButtonText
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#contenido" id="skip">Saltar al contenido</a>
+  <div class="demo-banner" id="banner" role="note"></div>
+
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="#inicio" id="brand">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M2 34 14 12l7 11 5-7 12 18z" fill="#fff" />
+          <path d="M14 12l3 5-3 2-3-2z" fill="#9fd0ee" />
+        </svg>
+        <span>Alto Campoo<small id="brand-sub"></small></span>
+      </a>
+      <span class="spacer"></span>
+      <button class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="nav-main"></button>
+      <nav class="main" id="nav-main" aria-label="Principal">
+        <ul id="nav-list"></ul>
+      </nav>
+      <div class="lang" id="lang"></div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1"></main>
+
+  <footer class="site">
+    <div class="in" id="foot"></div>
+  </footer>
+
+  <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <div id="dlg-body"></div>
+  </dialog>
+
+  <script>
+    "use strict";
+    /* =====================================================================
+       PROTOTIPO ESTÁTICO · Alto Campoo
+       Simula: menús, rutas, reservas con control de aforo, consulta por DNI,
+       gastronomía (pendiente), administración (propuesta), ES/EN.
+       Datos ficticios en localStorage. No hay servidor: en el proyecto real
+       esto será Laravel + Blade + Bootstrap con base de datos y HTTPS.
+       ===================================================================== */
+
+    /* ---------- Almacenamiento seguro ---------- */
+    const mem = {};
+    const store = {
+      get(k) { try { const v = localStorage.getItem(k); return v === null ? (mem[k] ?? null) : v; } catch (e) { return mem[k] ?? null; } },
+      set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) { } },
+      del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) { } }
+    };
+    const sess = {
+      get(k) { try { const v = sessionStorage.getItem(k); return v === null ? (mem['s_' + k] ?? null) : v; } catch (e) { return mem['s_' + k] ?? null; } },
+      set(k, v) { mem['s_' + k] = v; try { sessionStorage.setItem(k, v); } catch (e) { } },
+      del(k) { delete mem['s_' + k]; try { sessionStorage.removeItem(k); } catch (e) { } }
+    };
+
+    /* ---------- Textos (RNF-20: español e inglés) ---------- */
+    const I18N = {
+      es: {
+        skip: "Saltar al contenido", banner: "Prototipo de simulación con datos ficticios. Nada se envía ni se guarda fuera de este navegador.",
+        banner_link: "Ajustes de la simulación", sub: "Estación de montaña · Cantabria",
+        nav_home: "Inicio", nav_routes: "Rutas", nav_booking: "Mis reservas", nav_food: "Gastronomía", nav_staff: "Personal",
+        menu: "Menú", menu_close: "Cerrar menú", nav_label: "Principal",
+        lang_to: "English", lang_aria: "Change language to English",
+        foot_a11y: "Declaración de accesibilidad", foot_priv: "Privacidad", foot_sim: "Ajustes de la simulación",
+        foot_txt: "Aplicación de dinamización de Alto Campoo · Proyecto Intermodular 2º DAW · IES AG Linares",
+        // inicio
+        t_home: "Inicio", home_h: "Descubre las rutas de Alto Campoo",
+        home_p: "Consulta las rutas a pie, a caballo y adaptadas a personas con movilidad reducida, reserva tu plaza en las actividades con aforo limitado y consulta tus reservas con tu DNI, sin darte de alta.",
+        home_cta1: "Ver todas las rutas", home_cta2: "Consultar mis reservas",
+        home_c1_h: "Rutas a pie", home_c1_p: "Senderos de distinta dificultad con vistas al valle.",
+        home_c2_h: "Rutas a caballo", home_c2_p: "Paseos guiados. Plazas limitadas.",
+        home_c3_h: "Rutas adaptadas", home_c3_p: "Itinerarios pensados para personas con movilidad reducida.",
+        home_ver: "Ver rutas de este tipo",
+        home_how: "Cómo reservar", home_how1: "Elige una ruta restringida (aforo limitado, requiere reserva).", home_how2: "Indica la salida, las plazas y tus datos de contacto.", home_how3: "Recibirás un resumen de tu reserva. Podrás consultarla después con tu DNI.",
+        home_food: "Gastronomía", home_food_p: "Próximamente: dinamización gastronómica de la estación.",
+        // tipos
+        tipo_pie: "A pie", tipo_caballo: "A caballo", tipo_adaptada: "Adaptada a movilidad reducida",
+        restr_yes: "Aforo limitado, requiere reserva", restr_no: "Acceso libre, sin reserva",
+        // rutas
+        t_routes: "Rutas", routes_h: "Rutas de Alto Campoo", filters: "Filtros", f_tipo: "Tipo de ruta", f_all: "Todas", f_restr: "Reserva", f_restr_all: "Todas", f_restr_yes: "Solo con reserva (restringidas)", f_restr_no: "Solo de acceso libre",
+        results: (n) => n === 0 ? "No hay rutas con estos filtros." : n === 1 ? "Se muestra 1 ruta." : `Se muestran ${n} rutas.`,
+        see_route: "Ver ficha", see_route_aria: (x) => `Ver ficha de ${x}`, book_aria: (x) => `Reservar plazas en ${x}`, book: "Reservar plazas",
+        // ruta
+        crumb_home: "Inicio", crumb_routes: "Rutas", r_notfound: "Ruta no encontrada", r_notfound_p: "La ruta que buscas no existe o ha sido dada de baja.",
+        r_data: "Datos de la ruta", r_type: "Tipo", r_access: "Acceso", r_dist: "Distancia", r_dur: "Duración", r_ele: "Desnivel", r_cap: "Aforo por salida",
+        r_map: "Ver recorrido en el mapa (IGN, se abre fuera de esta aplicación)",
+        leave_h: "Vas a salir de esta aplicación", leave_p: (u) => `El recorrido se muestra en una aplicación externa de mapas (IGN). Se abrirá en una pestaña nueva y tu lector de pantalla puede anunciarlo como cambio de página. Dirección: ${u}`,
+        leave_ok: "Abrir el mapa en una pestaña nueva", cancel: "Cancelar", close: "Cerrar",
+        r_departures: "Salidas y plazas disponibles", th_date: "Fecha y hora", th_free: "Plazas libres", th_state: "Estado",
+        free_n: (n) => n === 1 ? "1 plaza libre" : `${n} plazas libres`, soldout: "Agotada", past: "Cerrada",
+        r_free_access: "Esta ruta es de acceso libre: no necesita reserva.",
+        // formulario reserva
+        bk_h: "Reservar plazas", bk_intro: "No necesitas crear una cuenta. Los campos marcados con * son obligatorios.",
+        f_salida: "Salida *", f_plazas: "Número de plazas *", f_nombre: "Nombre y apellidos *", f_dni: "DNI *", f_dni_h: "8 números y la letra, por ejemplo 12345678Z. Se usará para consultar tu reserva.",
+        f_tel: "Teléfono *", f_email: "Correo electrónico *", f_email_h: "Para enviarte la confirmación (simulado en este prototipo).",
+        f_consent: "He leído la información sobre protección de datos y acepto que se traten mis datos para gestionar la reserva. *",
+        f_choose: "Elige una salida", f_max: (n) => `Máximo ${n} plazas por reserva.`,
+        bk_submit: "Confirmar reserva", bk_errors: "Hay errores en el formulario", bk_errors_n: (n) => n === 1 ? "Corrige este campo para continuar:" : `Corrige estos ${n} campos para continuar:`,
+        e_req: (f) => `${f}: este campo es obligatorio.`, e_dni_fmt: "DNI: formato no válido. Escribe 8 números y una letra.", e_dni_letter: "DNI: la letra de control no coincide con los números.",
+        e_email: "Correo electrónico: formato no válido.", e_tel: "Teléfono: escribe 9 cifras, por ejemplo 600123456.", e_consent: "Debes aceptar el tratamiento de datos para reservar.",
+        e_full: "Esta salida ya no tiene plazas libres.", e_over: (n) => n === 1 ? "Solo queda 1 plaza libre en esta salida." : `Solo quedan ${n} plazas libres en esta salida.`, e_max: (n) => `No puedes reservar más de ${n} plazas en una misma reserva.`,
+        e_dup: "Ya existe una reserva con este DNI para esta ruta y salida.", e_bot: "No hemos podido validar el envío. Inténtalo de nuevo.",
+        ok_h: "Reserva confirmada", ok_p: "Guarda estos datos. Podrás consultar o cancelar tu reserva con tu DNI en «Mis reservas».",
+        ok_code: "Código de reserva", ok_route: "Ruta", ok_date: "Fecha", ok_seats: "Plazas", ok_dni: "DNI", ok_mail: "Se ha enviado un correo de confirmación a (simulado):",
+        ok_more: "Hacer otra reserva", ok_view: "Ver mis reservas", ok_live: (r) => `Reserva confirmada. ${r}`,
+        sold_live: "Esta salida se ha agotado.",
+        // consulta
+        t_booking: "Mis reservas", bq_h: "Consulta tus reservas", bq_p: "Introduce tu DNI para ver tus reservas. No necesitas haberte dado de alta.",
+        bq_email: "Correo electrónico usado al reservar *", bq_email_h: "Dato adicional de verificación (medida propuesta, ver punto P-06).", bq_btn: "Consultar reservas",
+        bq_none: "No hay reservas asociadas a estos datos.", bq_found: (n, d) => n === 1 ? `Se ha encontrado 1 reserva para el DNI ${d}.` : `Se han encontrado ${n} reservas para el DNI ${d}.`,
+        bq_blocked: (s) => `Has hecho demasiadas consultas seguidas. Espera ${s} segundos antes de volver a intentarlo.`,
+        bq_cancel: "Cancelar reserva", bq_cancel_aria: (x, d) => `Cancelar la reserva de ${x} del ${d}`, bq_cancel_h: "¿Cancelar esta reserva?", bq_cancel_p: "Las plazas quedarán libres para otras personas. Esta acción no se puede deshacer.",
+        bq_cancel_ok: "Sí, cancelar reserva", bq_keep: "No, mantener", bq_cancelled_live: "Reserva cancelada.",
+        st_conf: "Confirmada", st_canc: "Cancelada", bq_demo: "Para probar: DNI 12345678Z (tiene una reserva de ejemplo).",
+        th_route: "Ruta", th_seats: "Plazas", th_code: "Código", th_actions: "Acciones",
+        // gastronomia
+        t_food: "Gastronomía", food_h: "Dinamización gastronómica", food_todo: "Alcance pendiente de definir (P-01)",
+        food_p: "Esta sección es un marcador de posición. La estación debe decidir si será informativa, de eventos, de productores locales o con reservas. La estructura de la aplicación permite incorporarla sin rediseñarla.",
+        food_c: ["Productores locales", "Eventos gastronómicos", "Restaurantes y refugios", "Reserva de mesa"],
+        food_tag: "Ejemplo, contenido ficticio",
+        // admin
+        t_staff: "Personal de la estación", st_h: "Zona del personal", st_prop: "Perfil propuesto (RF-18 a RF-20), pendiente de validar con la estación.",
+        st_login_p: "En el prototipo no hay contraseña: elige un perfil para simular el acceso. En el proyecto real se necesitará autenticación segura.",
+        st_profile: "Perfil", st_staff: "Personal de la estación (publicadores/editores)", st_admin: "Administración", st_enter: "Entrar (simulado)", st_exit: "Salir",
+        st_as: (p) => `Sesión simulada como: ${p}`,
+        st_tab_routes: "Rutas", st_tab_book: "Reservas", st_tab_users: "Usuarios",
+        st_new: "Nueva ruta", st_edit: "Editar", st_off: "Dar de baja", st_on: "Reactivar", st_off_aria: (x) => `Dar de baja la ruta ${x}`, st_edit_aria: (x) => `Editar la ruta ${x}`, st_on_aria: (x) => `Reactivar la ruta ${x}`,
+        st_inactive: "De baja", st_active: "Activa",
+        st_form_new: "Nueva ruta", st_form_edit: "Editar ruta", st_save: "Guardar ruta", st_cancel: "Cancelar edición",
+        st_title_es: "Título (español) *", st_title_en: "Título (inglés) *", st_desc_es: "Descripción (español) *", st_desc_en: "Descripción (inglés) *",
+        st_restr: "Ruta restringida (aforo limitado, requiere reserva)", st_cap: "Aforo por salida *", st_url: "URL de la ruta (mapa externo) *",
+        st_photo: "Foto de la ruta", st_photo_h: "Opcional en el prototipo (se usa una ilustración si no subes ninguna). Máximo 300 KB.",
+        st_alt_es: "Texto alternativo de la foto (español) *", st_alt_en: "Texto alternativo de la foto (inglés) *", st_alt_h: "Describe lo que se ve en la imagen para personas que no la ven. Es obligatorio.",
+        st_dep: "Salidas (una por línea: AAAA-MM-DD HH:MM)", st_dep_h: "Ejemplo: 2027-01-16 10:00. Solo para rutas restringidas.",
+        st_dist: "Distancia (km)", st_dur: "Duración", st_ele: "Desnivel (m)",
+        e_url: "URL: debe empezar por https://", e_cap: "Aforo: escribe un número entero mayor que 0.", e_photo_big: "La foto supera los 300 KB.", e_dep: "Salidas: formato incorrecto en la línea ",
+        st_saved: "Ruta guardada.", st_changed: "Estado de la ruta actualizado.",
+        st_b_route: "Ruta", st_b_dep: "Salida", st_b_all: "Todas las salidas", st_b_list: "Personas apuntadas", st_b_none: "No hay reservas para esta selección.",
+        st_b_note: "El DNI se muestra enmascarado también al personal (RNF-17). Si la estación necesita verlo completo, hay que decidirlo (pendiente).",
+        th_name: "Nombre", th_dni: "DNI", th_phone: "Teléfono", th_email: "Correo",
+        st_export: "Exportar listado (RF-20)", st_csv_h: "Listado en formato CSV", st_copy: "Copiar al portapapeles", st_copied: "Copiado.", st_copy_fail: "No se pudo copiar automáticamente: selecciona el texto y cópialo.",
+        st_users_p: "Gestión de usuarios del personal (alta, baja, roles). Disponible solo para Administración. No se simula en este prototipo.",
+        st_denied: "Tu perfil no tiene acceso a esta pestaña.",
+        // simulación
+        t_sim: "Ajustes de la simulación", sim_h: "Ajustes de la simulación", sim_p: "Estas opciones permiten enseñar cómo cambiaría la aplicación según se resuelvan los puntos pendientes del documento de requisitos.",
+        sim_max: "Máximo de plazas por reserva (P-04)", sim_2f: "Pedir el correo además del DNI para consultar reservas (P-06)", sim_reset: "Restablecer datos de ejemplo", sim_reset_ok: "Datos restablecidos.", sim_saved: "Ajuste guardado.",
+        sim_pend: "Puntos pendientes que este prototipo asume",
+        sim_list: ["P-01: la sección de gastronomía es solo un marcador.", "P-02: la paleta es provisional y está en variables CSS (cambiar en :root).", "P-03: el aforo se controla por salida (fecha y hora).", "P-04: máximo de plazas por reserva configurable; cancelación incluida; sin lista de espera.", "P-05: se piden nombre, teléfono y correo; la confirmación por correo es simulada.", "P-06: la consulta de reservas exige DNI y correo, con un código de verificación enviado por correo (simulado).", "P-07: los datos de distancia, duración y desnivel son ficticios.", "P-08: quién administra y dónde se aloja sigue sin definir."],
+        // paginas legales
+        t_a11y: "Declaración de accesibilidad", a11y_h: "Declaración de accesibilidad (borrador)",
+        a11y_p: ["Este prototipo se ha diseñado para ser accesible a personas ciegas y a cualquier persona usuaria, con el objetivo de cumplir el nivel AA de WCAG 2.2.", "Medidas aplicadas: HTML semántico con zonas de navegación y jerarquía de encabezados, enlace para saltar al contenido, uso completo con teclado y foco visible, formularios con etiquetas asociadas y errores anunciados con texto, avisos de estado para lectores de pantalla, imágenes con texto alternativo, contraste mínimo 4,5:1, texto ampliable al 200 %, sin CAPTCHA visual ni sonoro.", " Pendiente: pruebas con NVDA, JAWS, VoiceOver y TalkBack, y revisión final con la paleta real de la estación.", "Contacto para comunicar problemas de accesibilidad: por definir por la estación."],
+        t_priv: "Privacidad", priv_h: "Información sobre protección de datos (borrador)",
+        priv_p: ["Responsable: estación de Alto Campoo (por confirmar). Finalidad: gestionar las reservas de plazas en rutas y actividades. Datos recogidos: nombre, DNI, teléfono y correo, solo los necesarios.", "El DNI se muestra enmascarado en pantallas y listados, y la consulta de reservas limita los intentos para evitar consultas masivas.", "Plazo de conservación: por definir (por ejemplo, hasta 12 meses tras la fecha de la actividad).", "Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad según el RGPD y la LOPDGDD."],
+        nf_h: "Página no encontrada", nf_p: "La página que buscas no existe.",
+        dur_h: (h) => `${h} h`,
+        dep_label: (d, f) => `${d} · ${f}`,
+        demo_na: "Salida pasada"
+      },
+      en: {
+        skip: "Skip to content", banner: "Simulation prototype with fictitious data. Nothing is sent or stored outside this browser.",
+        banner_link: "Simulation settings", sub: "Mountain resort · Cantabria",
+        nav_home: "Home", nav_routes: "Routes", nav_booking: "My bookings", nav_food: "Food & drink", nav_staff: "Staff",
+        menu: "Menu", menu_close: "Close menu", nav_label: "Main",
+        lang_to: "Español", lang_aria: "Cambiar el idioma a español",
+        foot_a11y: "Accessibility statement", foot_priv: "Privacy", foot_sim: "Simulation settings",
+        foot_txt: "Alto Campoo activity app · 2nd-year DAW intermodular project · IES AG Linares",
+        t_home: "Home", home_h: "Discover the routes of Alto Campoo",
+        home_p: "Browse walking, horse-riding and accessible routes for people with reduced mobility, book a place on limited-capacity activities and check your bookings with your ID number, without signing up.",
+        home_cta1: "See all routes", home_cta2: "Check my bookings",
+        home_c1_h: "Walking routes", home_c1_p: "Trails of different difficulty with valley views.",
+        home_c2_h: "Horse-riding routes", home_c2_p: "Guided rides. Limited places.",
+        home_c3_h: "Accessible routes", home_c3_p: "Itineraries designed for people with reduced mobility.",
+        home_ver: "See routes of this type",
+        home_how: "How to book", home_how1: "Pick a restricted route (limited capacity, booking required).", home_how2: "Choose the departure, places and your contact details.", home_how3: "You will get a booking summary. You can check it later with your ID number.",
+        home_food: "Food & drink", home_food_p: "Coming soon: gastronomy activities at the resort.",
+        tipo_pie: "Walking", tipo_caballo: "Horse riding", tipo_adaptada: "Accessible (reduced mobility)",
+        restr_yes: "Limited capacity, booking required", restr_no: "Free access, no booking",
+        t_routes: "Routes", routes_h: "Alto Campoo routes", filters: "Filters", f_tipo: "Route type", f_all: "All", f_restr: "Booking", f_restr_all: "All", f_restr_yes: "Booking only (restricted)", f_restr_no: "Free access only",
+        results: (n) => n === 0 ? "No routes match these filters." : n === 1 ? "Showing 1 route." : `Showing ${n} routes.`,
+        see_route: "View details", see_route_aria: (x) => `View details of ${x}`, book_aria: (x) => `Book places on ${x}`, book: "Book places",
+        crumb_home: "Home", crumb_routes: "Routes", r_notfound: "Route not found", r_notfound_p: "The route you are looking for does not exist or has been withdrawn.",
+        r_data: "Route information", r_type: "Type", r_access: "Access", r_dist: "Distance", r_dur: "Duration", r_ele: "Elevation gain", r_cap: "Capacity per departure",
+        r_map: "View the route on the map (IGN, opens outside this app)",
+        leave_h: "You are about to leave this app", leave_p: (u) => `The route is shown in an external mapping app (IGN). It will open in a new tab and your screen reader may announce a page change. Address: ${u}`,
+        leave_ok: "Open the map in a new tab", cancel: "Cancel", close: "Close",
+        r_departures: "Departures and available places", th_date: "Date and time", th_free: "Places left", th_state: "Status",
+        free_n: (n) => n === 1 ? "1 place left" : `${n} places left`, soldout: "Sold out", past: "Closed",
+        r_free_access: "This route is free access: no booking needed.",
+        bk_h: "Book places", bk_intro: "You do not need an account. Fields marked * are required.",
+        f_salida: "Departure *", f_plazas: "Number of places *", f_nombre: "Full name *", f_dni: "ID number (DNI) *", f_dni_h: "8 digits and the letter, for example 12345678Z. It will be used to look up your booking.",
+        f_tel: "Phone *", f_email: "Email *", f_email_h: "To send you the confirmation (simulated in this prototype).",
+        f_consent: "I have read the data protection information and agree to my data being processed to manage the booking. *",
+        f_choose: "Choose a departure", f_max: (n) => `Maximum ${n} places per booking.`,
+        bk_submit: "Confirm booking", bk_errors: "There are errors in the form", bk_errors_n: (n) => n === 1 ? "Fix this field to continue:" : `Fix these ${n} fields to continue:`,
+        e_req: (f) => `${f}: this field is required.`, e_dni_fmt: "DNI: invalid format. Enter 8 digits and a letter.", e_dni_letter: "DNI: the check letter does not match the digits.",
+        e_email: "Email: invalid format.", e_tel: "Phone: enter 9 digits, for example 600123456.", e_consent: "You must accept the data processing to book.",
+        e_full: "This departure has no places left.", e_over: (n) => n === 1 ? "Only 1 place is left on this departure." : `Only ${n} places are left on this departure.`, e_max: (n) => `You cannot book more than ${n} places in one booking.`,
+        e_dup: "A booking with this ID already exists for this route and departure.", e_bot: "We could not validate the submission. Please try again.",
+        ok_h: "Booking confirmed", ok_p: "Keep these details. You can check or cancel your booking with your ID in “My bookings”.",
+        ok_code: "Booking code", ok_route: "Route", ok_date: "Date", ok_seats: "Places", ok_dni: "ID", ok_mail: "A confirmation email was sent to (simulated):",
+        ok_more: "Make another booking", ok_view: "View my bookings", ok_live: (r) => `Booking confirmed. ${r}`,
+        sold_live: "This departure is now sold out.",
+        t_booking: "My bookings", bq_h: "Check your bookings", bq_p: "Enter your ID number to see your bookings. You do not need to have signed up.",
+        bq_email: "Email used when booking *", bq_email_h: "Extra verification field (proposed measure, see item P-06).", bq_btn: "Check bookings",
+        bq_none: "There are no bookings for these details.", bq_found: (n, d) => n === 1 ? `1 booking found for ID ${d}.` : `${n} bookings found for ID ${d}.`,
+        bq_blocked: (s) => `Too many consecutive lookups. Wait ${s} seconds before trying again.`,
+        bq_cancel: "Cancel booking", bq_cancel_aria: (x, d) => `Cancel the booking for ${x} on ${d}`, bq_cancel_h: "Cancel this booking?", bq_cancel_p: "The places will be freed for other people. This cannot be undone.",
+        bq_cancel_ok: "Yes, cancel booking", bq_keep: "No, keep it", bq_cancelled_live: "Booking cancelled.",
+        st_conf: "Confirmed", st_canc: "Cancelled", bq_demo: "To try it: ID 12345678Z (has a sample booking).",
+        th_route: "Route", th_seats: "Places", th_code: "Code", th_actions: "Actions",
+        t_food: "Food & drink", food_h: "Gastronomy activities", food_todo: "Scope to be defined (P-01)",
+        food_p: "This section is a placeholder. The resort must decide whether it will be informative, events, local producers or include bookings. The app structure allows adding it without a redesign.",
+        food_c: ["Local producers", "Food events", "Restaurants and mountain huts", "Table booking"],
+        food_tag: "Example, fictitious content",
+        t_staff: "Resort staff", st_h: "Staff area", st_prop: "Proposed profile (RF-18 to RF-20), pending validation with the resort.",
+        st_login_p: "There is no password in the prototype: choose a profile to simulate signing in. The real project will need secure authentication.",
+        st_profile: "Profile", st_staff: "Resort staff (publishers/editors)", st_admin: "Administration", st_enter: "Sign in (simulated)", st_exit: "Sign out",
+        st_as: (p) => `Simulated session as: ${p}`,
+        st_tab_routes: "Routes", st_tab_book: "Bookings", st_tab_users: "Users",
+        st_new: "New route", st_edit: "Edit", st_off: "Withdraw", st_on: "Reactivate", st_off_aria: (x) => `Withdraw route ${x}`, st_edit_aria: (x) => `Edit route ${x}`, st_on_aria: (x) => `Reactivate route ${x}`,
+        st_inactive: "Withdrawn", st_active: "Active",
+        st_form_new: "New route", st_form_edit: "Edit route", st_save: "Save route", st_cancel: "Cancel editing",
+        st_title_es: "Title (Spanish) *", st_title_en: "Title (English) *", st_desc_es: "Description (Spanish) *", st_desc_en: "Description (English) *",
+        st_restr: "Restricted route (limited capacity, booking required)", st_cap: "Capacity per departure *", st_url: "Route URL (external map) *",
+        st_photo: "Route photo", st_photo_h: "Optional in the prototype (an illustration is used if none). Max 300 KB.",
+        st_alt_es: "Photo alternative text (Spanish) *", st_alt_en: "Photo alternative text (English) *", st_alt_h: "Describe what the image shows for people who cannot see it. Required.",
+        st_dep: "Departures (one per line: YYYY-MM-DD HH:MM)", st_dep_h: "Example: 2027-01-16 10:00. Restricted routes only.",
+        st_dist: "Distance (km)", st_dur: "Duration", st_ele: "Elevation gain (m)",
+        e_url: "URL: must start with https://", e_cap: "Capacity: enter a whole number greater than 0.", e_photo_big: "The photo is larger than 300 KB.", e_dep: "Departures: wrong format on line ",
+        st_saved: "Route saved.", st_changed: "Route status updated.",
+        st_b_route: "Route", st_b_dep: "Departure", st_b_all: "All departures", st_b_list: "People booked", st_b_none: "No bookings for this selection.",
+        st_b_note: "The ID is masked for staff too (RNF-17). If the resort needs to see it in full, that must be decided (pending).",
+        th_name: "Name", th_dni: "ID", th_phone: "Phone", th_email: "Email",
+        st_export: "Export list (RF-20)", st_csv_h: "List in CSV format", st_copy: "Copy to clipboard", st_copied: "Copied.", st_copy_fail: "Could not copy automatically: select the text and copy it.",
+        st_users_p: "Staff user management (create, remove, roles). Administration only. Not simulated in this prototype.",
+        st_denied: "Your profile has no access to this tab.",
+        t_sim: "Simulation settings", sim_h: "Simulation settings", sim_p: "These options show how the app would change as the pending points in the requirements document are resolved.",
+        sim_max: "Maximum places per booking (P-04)", sim_2f: "Ask for the email as well as the ID when checking bookings (P-06)", sim_reset: "Reset sample data", sim_reset_ok: "Data reset.", sim_saved: "Setting saved.",
+        sim_pend: "Pending points this prototype assumes",
+        sim_list: ["P-01: the food section is only a placeholder.", "P-02: the palette is provisional and lives in CSS variables (change in :root).", "P-03: capacity is controlled per departure (date and time).", "P-04: configurable maximum places per booking; cancellation included; no waiting list.", "P-05: name, phone and email are requested; email confirmation is simulated.", "P-06: the booking lookup requires ID and email, with a verification code sent by email (simulated).", "P-07: distance, duration and elevation data are fictitious.", "P-08: who administers it and where it is hosted is still undefined."],
+        t_a11y: "Accessibility statement", a11y_h: "Accessibility statement (draft)",
+        a11y_p: ["This prototype is designed to be accessible to blind people and to every user, aiming for WCAG 2.2 level AA.", "Measures: semantic HTML with landmarks and heading hierarchy, skip link, full keyboard use with visible focus, forms with associated labels and text errors, status announcements for screen readers, images with alternative text, minimum 4.5:1 contrast, text resizable to 200%, no visual or audio CAPTCHA.", " Pending: testing with NVDA, JAWS, VoiceOver and TalkBack, and a final review with the resort's real palette.", "Contact to report accessibility problems: to be defined by the resort."],
+        t_priv: "Privacy", priv_h: "Data protection information (draft)",
+        priv_p: ["Controller: Alto Campoo resort (to be confirmed). Purpose: manage place bookings for routes and activities. Data collected: name, ID, phone and email, only what is necessary.", "The ID is masked on screens and lists, and the booking lookup limits attempts to prevent mass queries.", "Retention period: to be defined (for example, up to 12 months after the activity date).", "Rights: access, rectification, erasure, objection, restriction and portability under the GDPR and Spanish LOPDGDD."],
+        nf_h: "Page not found", nf_p: "The page you are looking for does not exist.",
+        dur_h: (h) => `${h} h`,
+        dep_label: (d, f) => `${d} · ${f}`,
+        demo_na: "Past departure"
+      }
+    };
+
+
+    const ADD = {
+      es: {
+        nav_agenda: "Agenda", tipo_bici: "En bici", adaptada: "Adaptada a movilidad reducida",
+        f_adap: "Característica", f_adap_only: "Solo rutas a pie adaptadas a movilidad reducida",
+        home_p: "Consulta las rutas a pie, a caballo y en bici, reserva tu plaza en las actividades con aforo limitado, mira la agenda de salidas y eventos gastronómicos y consulta tus reservas con tu DNI, sin darte de alta.",
+        home_c3_h: "Rutas en bici", home_c3_p: "Recorridos para ciclistas de distintos niveles.",
+        home_ag_h: "Agenda", home_ag_p: "Salidas de rutas con reserva y eventos gastronómicos, ordenados por fecha.", home_ag_btn: "Ver la agenda",
+        home_food_p: "Fichas de restaurantes y eventos gastronómicos de la estación.",
+        r_gain: "Desnivel positivo", r_alt: "Altitud mínima / máxima", r_dur_est: "Duración estimada", r_track: "Trazado de la ruta", r_profile: "Perfil de altitud",
+        r_gpx: "Descargar el fichero GPX", r_ign: "Abrir el visor del IGN (se abre fuera de esta aplicación)",
+        r_track_alt: (s) => `Mapa esquemático del trazado: ${s.dist} kilómetros, desnivel positivo ${s.asc} metros, entre ${s.min} y ${s.max} metros de altitud.`,
+        r_prof_alt: (s) => `Perfil de altitud: mínima ${s.min} metros, máxima ${s.max} metros, a lo largo de ${s.dist} kilómetros.`,
+        r_start: "Inicio", r_end: "Fin", r_schem: "Trazado esquemático generado a partir del GPX. En el proyecto real se mostrará sobre mapas del IGN.",
+        t_agenda: "Agenda", ag_h: "Agenda de Alto Campoo", ag_p: "Próximas salidas de rutas con reserva y eventos gastronómicos, ordenados por fecha.",
+        ag_filter: "Mostrar", ag_all: "Todo", ag_routes: "Salidas de rutas", ag_events: "Eventos gastronómicos",
+        ag_count: (n) => n === 0 ? "No hay elementos en la agenda con este filtro." : n === 1 ? "Se muestra 1 elemento." : `Se muestran ${n} elementos.`,
+        ag_route_tag: "Salida de ruta", ag_event_tag: "Evento gastronómico", ag_note: "Las rutas de acceso libre no tienen fecha y no aparecen en la agenda; las encontrarás en «Rutas».",
+        ag_reserve: (x) => `Reservar plazas en ${x}`, ag_place: "Lugar",
+        t_food: "Gastronomía", food_h: "Gastronomía en Alto Campoo", food_intro: "Fichas de restaurantes y calendario de eventos gastronómicos. Contenido de ejemplo ficticio.",
+        food_rest: "Restaurantes", food_ev: "Próximos eventos", food_ev_all: "Ver toda la agenda", food_none_rest: "No hay restaurantes publicados.", food_none_ev: "No hay eventos próximos.",
+        rest_addr: "Dirección", rest_phone: "Teléfono", rest_hours: "Horario", rest_cuisine: "Cocina",
+        st_tab_rest: "Restaurantes", st_tab_ev: "Eventos", st_new_rest: "Nuevo restaurante", st_new_ev: "Nuevo evento",
+        st_form_rest_new: "Nuevo restaurante", st_form_rest_edit: "Editar restaurante", st_form_ev_new: "Nuevo evento", st_form_ev_edit: "Editar evento",
+        it_name: "Nombre *", it_cuisine_es: "Tipo de cocina (español) *", it_cuisine_en: "Tipo de cocina (inglés) *", it_addr: "Dirección *", it_tel: "Teléfono *", it_hours: "Horario *",
+        ev_date: "Fecha *", ev_time: "Hora *", ev_place: "Lugar *", it_save: "Guardar", e_date: "Fecha: formato no válido.", e_time: "Hora: formato no válido.",
+        th_event: "Evento", th_place: "Lugar", th_name2: "Nombre", th_cuisine: "Cocina", it_saved: "Guardado.",
+        st_gpx: "Fichero GPX de la ruta *", st_gpx_h: "Obligatorio al dar de alta una ruta. Se calculan automáticamente la distancia, el desnivel y la duración estimada. Máximo 2 MB. Al editar, sube un fichero solo si quieres sustituir el trazado actual.",
+        st_adap_c: "Adaptada a movilidad reducida (solo rutas a pie)", st_gpx_info: (n) => `Trazado actual: ${n} puntos.`,
+        e_gpx_req: "Fichero GPX: es obligatorio al dar de alta una ruta.", e_gpx_bad: "Fichero GPX: no se ha podido leer el trazado. Comprueba que es un GPX válido con al menos 2 puntos.", e_gpx_big: "Fichero GPX: supera los 2 MB.",
+        th_track: "Trazado",
+        sim_list: ["Gastronomía (antes P-01): fichas de restaurantes y eventos con fecha, consultables en la agenda junto con las salidas de rutas.", "P-02: la paleta es provisional y está en variables CSS (cambiar en :root).", "P-03: el aforo se controla por salida (fecha y hora).", "P-04: máximo de plazas por reserva configurable; cancelación incluida; sin lista de espera.", "P-05: se piden nombre, teléfono y correo; la confirmación por correo es simulada.", "P-06: la verificación con correo es opcional (interruptor de arriba).", "P-07: los trazados GPX de ejemplo son sintéticos; distancia, desnivel y duración se calculan a partir del GPX.", "P-08: quién administra y dónde se aloja sigue sin definir."]
+      }, en: {
+        nav_agenda: "Agenda", tipo_bici: "Cycling", adaptada: "Accessible (reduced mobility)",
+        f_adap: "Feature", f_adap_only: "Only walking routes adapted to reduced mobility",
+        home_p: "Browse walking, horse-riding and cycling routes, book a place on limited-capacity activities, check the agenda of departures and food events, and look up your bookings with your ID number, without signing up.",
+        home_c3_h: "Cycling routes", home_c3_p: "Routes for cyclists of different levels.",
+        home_ag_h: "Agenda", home_ag_p: "Route departures with booking and gastronomy events, sorted by date.", home_ag_btn: "See the agenda",
+        home_food_p: "Restaurant profiles and food events at the resort.",
+        r_gain: "Elevation gain", r_alt: "Min / max altitude", r_dur_est: "Estimated duration", r_track: "Route track", r_profile: "Elevation profile",
+        r_gpx: "Download the GPX file", r_ign: "Open the IGN viewer (opens outside this app)",
+        r_track_alt: (s) => `Schematic map of the track: ${s.dist} kilometres, elevation gain ${s.asc} metres, between ${s.min} and ${s.max} metres altitude.`,
+        r_prof_alt: (s) => `Elevation profile: minimum ${s.min} metres, maximum ${s.max} metres, over ${s.dist} kilometres.`,
+        r_start: "Start", r_end: "End", r_schem: "Schematic track generated from the GPX. The real project will show it over IGN maps.",
+        t_agenda: "Agenda", ag_h: "Alto Campoo agenda", ag_p: "Upcoming route departures with booking and gastronomy events, sorted by date.",
+        ag_filter: "Show", ag_all: "Everything", ag_routes: "Route departures", ag_events: "Food events",
+        ag_count: (n) => n === 0 ? "There are no agenda items with this filter." : n === 1 ? "Showing 1 item." : `Showing ${n} items.`,
+        ag_route_tag: "Route departure", ag_event_tag: "Food event", ag_note: "Free-access routes have no date and do not appear in the agenda; find them under “Routes”.",
+        ag_reserve: (x) => `Book places on ${x}`, ag_place: "Place",
+        t_food: "Food & drink", food_h: "Food and drink in Alto Campoo", food_intro: "Restaurant profiles and a calendar of gastronomy events. Fictitious sample content.",
+        food_rest: "Restaurants", food_ev: "Upcoming events", food_ev_all: "See the full agenda", food_none_rest: "No restaurants published.", food_none_ev: "No upcoming events.",
+        rest_addr: "Address", rest_phone: "Phone", rest_hours: "Opening hours", rest_cuisine: "Cuisine",
+        st_tab_rest: "Restaurants", st_tab_ev: "Events", st_new_rest: "New restaurant", st_new_ev: "New event",
+        st_form_rest_new: "New restaurant", st_form_rest_edit: "Edit restaurant", st_form_ev_new: "New event", st_form_ev_edit: "Edit event",
+        it_name: "Name *", it_cuisine_es: "Cuisine (Spanish) *", it_cuisine_en: "Cuisine (English) *", it_addr: "Address *", it_tel: "Phone *", it_hours: "Opening hours *",
+        ev_date: "Date *", ev_time: "Time *", ev_place: "Place *", it_save: "Save", e_date: "Date: invalid format.", e_time: "Time: invalid format.",
+        th_event: "Event", th_place: "Place", th_name2: "Name", th_cuisine: "Cuisine", it_saved: "Saved.",
+        st_gpx: "Route GPX file *", st_gpx_h: "Required when creating a route. Distance, elevation gain and estimated duration are calculated automatically. Max 2 MB. When editing, upload a file only to replace the current track.",
+        st_adap_c: "Adapted to reduced mobility (walking routes only)", st_gpx_info: (n) => `Current track: ${n} points.`,
+        e_gpx_req: "GPX file: required when creating a route.", e_gpx_bad: "GPX file: the track could not be read. Check it is a valid GPX with at least 2 points.", e_gpx_big: "GPX file: larger than 2 MB.",
+        th_track: "Track",
+        sim_list: ["Gastronomy (formerly P-01): restaurant profiles and dated events, shown in the agenda together with route departures.", "P-02: the palette is provisional and lives in CSS variables (change in :root).", "P-03: capacity is controlled per departure (date and time).", "P-04: configurable maximum places per booking; cancellation included; no waiting list.", "P-05: name, phone and email are requested; email confirmation is simulated.", "P-06: email verification is optional (switch above).", "P-07: the sample GPX tracks are synthetic; distance, elevation and duration are calculated from the GPX.", "P-08: who administers it and where it is hosted is still undefined."]
+      }
+    };
+    Object.assign(I18N.es, ADD.es); Object.assign(I18N.en, ADD.en);
+
+    const ADD2 = {
+      es: {
+        nav_birds: "Aves", t_birds: "Observación de aves", birds_h: "Puntos de observación de aves",
+        birds_p: "Puntos definidos con su localización, las especies que se pueden ver y las jornadas de observación con plazas limitadas.",
+        bd_coords: "Coordenadas", bd_species: "Especies que se pueden ver", bd_next: "Próximas jornadas de observación", bd_next_all: "Ver toda la agenda",
+        bd_none_sessions: "No hay jornadas programadas. Este punto es de visita libre.", bd_has_sessions: "Jornadas con reserva", bd_free_visit: "Visita libre",
+        bd_see: "Ver punto", bd_see_aria: (x) => `Ver ficha del punto de observación ${x}`, bd_session_h: "Jornadas de observación y plazas disponibles", bd_book_h: "Reservar plaza en una jornada",
+        f_jornada: "Jornada *", crumb_birds: "Aves", bd_notfound: "Punto de observación no encontrado", bd_none: "No hay puntos de observación publicados.",
+        home_birds_h: "Observación de aves", home_birds_p: "Puntos de observación con coordenadas y especies, y jornadas guiadas con plazas limitadas.", home_birds_btn: "Ver puntos de observación",
+        ag_birds: "Jornadas de aves", ag_jornada_tag: "Jornada de observación de aves", th_activity: "Actividad", ok_route: "Actividad", st_b_route: "Actividad",
+        st_tab_birds: "Aves", st_new_point: "Nuevo punto de observación", st_form_pt_new: "Nuevo punto de observación", st_form_pt_edit: "Editar punto de observación",
+        pt_lat: "Latitud *", pt_lon: "Longitud *", pt_lat_h: "En grados decimales, por ejemplo 43.0205", pt_lon_h: "En grados decimales, por ejemplo -4.3650 (negativo = oeste)",
+        pt_sp_es: "Especies (español), una por línea *", pt_sp_en: "Especies (inglés), una por línea *",
+        pt_ses: "Jornadas (una por línea: AAAA-MM-DD HH:MM aforo)", pt_ses_h: "Ejemplo: 2027-01-23 08:30 8. Cada jornada tiene su propio aforo. Déjalo vacío si el punto es de visita libre.",
+        e_lat: "Latitud: escribe un número entre -90 y 90.", e_lon: "Longitud: escribe un número entre -180 y 180.", e_ses: "Jornadas: formato incorrecto en la línea ",
+        th_coords: "Coordenadas", th_next_ses: "Jornadas próximas"
+      }, en: {
+        nav_birds: "Birds", t_birds: "Bird watching", birds_h: "Bird observation points",
+        birds_p: "Defined points with their location, the species you can see and observation sessions with limited places.",
+        bd_coords: "Coordinates", bd_species: "Species you can see", bd_next: "Upcoming observation sessions", bd_next_all: "See the full agenda",
+        bd_none_sessions: "No sessions scheduled. This point is free to visit.", bd_has_sessions: "Sessions with booking", bd_free_visit: "Free visit",
+        bd_see: "View point", bd_see_aria: (x) => `View details of observation point ${x}`, bd_session_h: "Observation sessions and available places", bd_book_h: "Book a place on a session",
+        f_jornada: "Session *", crumb_birds: "Birds", bd_notfound: "Observation point not found", bd_none: "No observation points published.",
+        home_birds_h: "Bird watching", home_birds_p: "Observation points with coordinates and species, and guided sessions with limited places.", home_birds_btn: "See observation points",
+        ag_birds: "Bird sessions", ag_jornada_tag: "Bird observation session", th_activity: "Activity", ok_route: "Activity", st_b_route: "Activity",
+        st_tab_birds: "Birds", st_new_point: "New observation point", st_form_pt_new: "New observation point", st_form_pt_edit: "Edit observation point",
+        pt_lat: "Latitude *", pt_lon: "Longitude *", pt_lat_h: "In decimal degrees, for example 43.0205", pt_lon_h: "In decimal degrees, for example -4.3650 (negative = west)",
+        pt_sp_es: "Species (Spanish), one per line *", pt_sp_en: "Species (English), one per line *",
+        pt_ses: "Sessions (one per line: YYYY-MM-DD HH:MM capacity)", pt_ses_h: "Example: 2027-01-23 08:30 8. Each session has its own capacity. Leave empty if the point is free to visit.",
+        e_lat: "Latitude: enter a number between -90 and 90.", e_lon: "Longitude: enter a number between -180 and 180.", e_ses: "Sessions: wrong format on line ",
+        th_coords: "Coordinates", th_next_ses: "Upcoming sessions"
+      }
+    };
+    Object.assign(I18N.es, ADD2.es); Object.assign(I18N.en, ADD2.en);
+
+    const ADD3 = {
+      es: {
+        bd_loc_h: "Ubicación", map_note: "El mapa es un complemento visual: las coordenadas y los datos están también en texto.",
+        map_offline: "No se han podido cargar los mapas del IGN (sin conexión o bloqueados en este entorno). Se muestra un esquema.",
+        map_label_point: (x) => `Mapa con la ubicación de ${x}`, map_label_points: "Mapa con los puntos de observación de aves", map_label_route: (x) => `Mapa con el trazado de ${x}`,
+        map_fb: "Esquema de ubicación", map_zoom_hint: "Usa los botones + y − para ampliar. Los marcadores se pueden seleccionar con el teclado."
+      }, en: {
+        bd_loc_h: "Location", map_note: "The map is a visual extra: coordinates and data are also given as text.",
+        map_offline: "The IGN maps could not be loaded (offline or blocked in this environment). A schematic is shown instead.",
+        map_label_point: (x) => `Map showing the location of ${x}`, map_label_points: "Map of the bird observation points", map_label_route: (x) => `Map showing the track of ${x}`,
+        map_fb: "Location sketch", map_zoom_hint: "Use the + and − buttons to zoom. Markers can be selected with the keyboard."
+      }
+    };
+    Object.assign(I18N.es, ADD3.es); Object.assign(I18N.en, ADD3.en);
+
+    const ADD4 = {
+      es: {
+        bq_p: "Para proteger tus datos, indica tu DNI y el correo con el que reservaste. Te enviaremos un código de verificación para mostrarte tus reservas.",
+        bq_email: "Correo electrónico usado al reservar *", bq_email_h: "Te enviaremos un código de 6 cifras a este correo.", bq_btn: "Enviar código de verificación",
+        bq_demo: "Para probar: DNI 12345678Z y correo ejemplo@correo.test (tienen reservas de ejemplo).",
+        bq_code_h: "Introduce el código de verificación",
+        bq_sent: (m, n) => `Si hay reservas asociadas a estos datos, hemos enviado un código de 6 cifras a ${m}. Caduca en ${n} minutos.`,
+        bq_code: "Código de verificación *", bq_code_hint: "6 cifras, recibido por correo.", bq_verify: "Ver mis reservas", bq_resend: "Enviar un código nuevo", bq_change: "Cambiar DNI o correo", bq_new: "Nueva consulta",
+        e_code_req: "Código de verificación: este campo es obligatorio.", e_code_fmt: "Código de verificación: escribe las 6 cifras.",
+        e_code_bad: (n) => n === 1 ? "Código incorrecto. Te queda 1 intento." : `Código incorrecto. Te quedan ${n} intentos.`, e_code_exp: "El código ha caducado. Solicita uno nuevo.", e_code_lock: "Demasiados intentos fallidos. Solicita un código nuevo.",
+        bq_mail_h: "Bandeja de correo simulada (solo en el prototipo)", bq_mail_to: "Para", bq_mail_subject: "Asunto", bq_mail_subj: "Código de verificación · Alto Campoo",
+        bq_mail_body: (c, n) => `Tu código de verificación es ${c}. Caduca en ${n} minutos. Si no lo has solicitado tú, ignora este mensaje.`,
+        bq_mail_none: "No se ha enviado ningún correo porque no hay reservas con estos datos. En la aplicación real, la pantalla mostraría exactamente el mismo mensaje para no revelar si existen reservas.",
+        bq_verified_live: "Verificación correcta.", bq_resent_live: "Se ha enviado un código nuevo."
+      }, en: {
+        bq_p: "To protect your data, enter your ID and the email you booked with. We will send you a verification code before showing your bookings.",
+        bq_email: "Email used when booking *", bq_email_h: "We will send a 6-digit code to this email.", bq_btn: "Send verification code",
+        bq_demo: "To try it: ID 12345678Z and email ejemplo@correo.test (they have sample bookings).",
+        bq_code_h: "Enter the verification code",
+        bq_sent: (m, n) => `If there are bookings linked to these details, we have sent a 6-digit code to ${m}. It expires in ${n} minutes.`,
+        bq_code: "Verification code *", bq_code_hint: "6 digits, received by email.", bq_verify: "View my bookings", bq_resend: "Send a new code", bq_change: "Change ID or email", bq_new: "New lookup",
+        e_code_req: "Verification code: this field is required.", e_code_fmt: "Verification code: enter the 6 digits.",
+        e_code_bad: (n) => n === 1 ? "Wrong code. 1 attempt left." : `Wrong code. ${n} attempts left.`, e_code_exp: "The code has expired. Request a new one.", e_code_lock: "Too many failed attempts. Request a new code.",
+        bq_mail_h: "Simulated mailbox (prototype only)", bq_mail_to: "To", bq_mail_subject: "Subject", bq_mail_subj: "Verification code · Alto Campoo",
+        bq_mail_body: (c, n) => `Your verification code is ${c}. It expires in ${n} minutes. If you did not request it, ignore this message.`,
+        bq_mail_none: "No email was sent because there are no bookings with these details. In the real app the screen would show exactly the same message so as not to reveal whether bookings exist.",
+        bq_verified_live: "Verification successful.", bq_resent_live: "A new code has been sent."
+      }
+    };
+    Object.assign(I18N.es, ADD4.es); Object.assign(I18N.en, ADD4.en);
+
+    let lang = (store.get("ac_lang") === "en") ? "en" : "es";
+    const t = (k, ...a) => { const v = (I18N[lang][k] !== undefined ? I18N[lang][k] : I18N.es[k]); return typeof v === "function" ? v(...a) : v; };
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    /* ---------- Datos de ejemplo ---------- */
+    const MAP_URL = "https://www.ign.es/iberpix/visor";
+    /* ---------- GPX: lectura, cálculo y generación ---------- */
+    function hav(a, b) { const R = 6371000, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
+    function downsample(tr, max) { if (tr.length <= max) return tr; const out = [], k = (tr.length - 1) / (max - 1); for (let i = 0; i < max; i++) out.push(tr[Math.round(i * k)]); return out; }
+    function parseGpx(text) {
+      const doc = new DOMParser().parseFromString(text, "application/xml");
+      if (doc.getElementsByTagName("parsererror").length) throw new Error("xml");
+      let pts = Array.from(doc.getElementsByTagName("trkpt")); if (pts.length < 2) pts = Array.from(doc.getElementsByTagName("rtept"));
+      const tr = pts.map(q => { const e = q.getElementsByTagName("ele")[0]; const ele = e ? parseFloat(e.textContent) : 0; return [parseFloat(q.getAttribute("lat")), parseFloat(q.getAttribute("lon")), isFinite(ele) ? ele : 0]; }).filter(a => isFinite(a[0]) && isFinite(a[1]));
+      if (tr.length < 2) throw new Error("pts");
+      return downsample(tr, 400).map(a => [+a[0].toFixed(6), +a[1].toFixed(6), Math.round(a[2] * 10) / 10]);
+    }
+    function trackStats(track) {
+      let d = 0, asc = 0, last = track[0][2], min = Infinity, max = -Infinity; const cum = [0];
+      for (let i = 0; i < track.length; i++) {
+        const e = track[i][2]; if (e < min) min = e; if (e > max) max = e;
+        if (i > 0) { d += hav(track[i - 1], track[i]); cum.push(d); if (e - last >= 3) { asc += e - last; last = e; } else if (last - e >= 3) { last = e; } }
+      }
+      return { distM: d, asc: Math.round(asc), min: Math.round(min), max: Math.round(max), cum };
+    }
+    function rstats(r) {
+      const s = trackStats(r.track), km = s.distM / 1000; const pace = { pie: [4, 600], caballo: [5, 800], bici: [12, 500] }[r.tipo] || [4, 600];
+      let mins = Math.round((km / pace[0] + s.asc / pace[1]) * 60 / 5) * 5;
+      return Object.assign(s, { km, dist: km.toLocaleString(locale(), { maximumFractionDigits: 1 }), mins, dur: Math.floor(mins / 60) + " h " + String(mins % 60).padStart(2, "0") + " min" });
+    }
+    function toGpx(r) {
+      const x = v => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Alto Campoo (prototipo)" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>' + x(r.titulo.es) + '</name><trkseg>\n' + r.track.map(p => '<trkpt lat="' + p[0] + '" lon="' + p[1] + '"><ele>' + p[2] + '</ele></trkpt>').join("\n") + '\n</trkseg></trk>\n</gpx>\n';
+    }
+    function synthTrack(seedN, km, asc, lat0, lon0, base) {
+      let a = seedN >>> 0; const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const n = 140, step = km * 1000 / (n - 1); let h = rnd() * Math.PI * 2, lat = lat0, lon = lon0, turn = 0; const out = [];
+      for (let i = 0; i < n; i++) {
+        const ele = base + asc * Math.sin(Math.PI * i / (n - 1)) + 1.2 * Math.sin(i / 2.3);
+        out.push([+lat.toFixed(6), +lon.toFixed(6), Math.round(ele * 10) / 10]);
+        turn = turn * 0.9 + (rnd() - 0.5) * 0.22; h += turn;
+        lat += step * Math.cos(h) / 111320; lon += step * Math.sin(h) / (111320 * Math.cos(lat * Math.PI / 180));
+      }
+      return out;
+    }
+    function seed() {
+      const dep = (id, d, h) => ({ id, fecha: d, hora: h });
+      const L0 = 43.0, O0 = -4.38;
+      const mk = (o, k, asc, sd, base) => Object.assign({ activa: true, aforo: 0, salidas: [], adaptada: false, url: MAP_URL }, o, { track: synthTrack(sd, k, asc, L0 + (sd % 7) * 0.004, O0 + (sd % 5) * 0.006, base || 1650) });
+      const routes = [
+        mk({
+          id: "pico-tres-mares", tipo: "pie", restringida: true, aforo: 12, hue: 205,
+          titulo: { es: "Ruta del Pico Tres Mares", en: "Pico Tres Mares Route" },
+          desc: { es: "Ascensión a una de las cumbres más emblemáticas de la sierra, con vistas a las vertientes cantábrica, atlántica y mediterránea. Dificultad media-alta, tramo final pedregoso. Se recomienda calzado de montaña, agua, abrigo y protección solar.", en: "Climb to one of the most emblematic summits of the range, with views over the Cantabrian, Atlantic and Mediterranean watersheds. Medium-high difficulty, stony final stretch. Mountain boots, water, warm clothing and sun protection recommended." },
+          alt: { es: "Cumbre rocosa de montaña con un sendero que sube entre praderas verdes bajo un cielo azul.", en: "Rocky mountain summit with a trail climbing through green meadows under a blue sky." },
+          salidas: [dep("s1", "2026-12-12", "09:30"), dep("s2", "2026-12-19", "09:30"), dep("s3", "2027-01-09", "09:30"), dep("s4", "2027-01-16", "09:30")]
+        }, 9.5, 620, 11, 1620),
+        mk({
+          id: "valle-hijar", tipo: "pie", restringida: false, hue: 150,
+          titulo: { es: "Senda del Valle de Híjar", en: "Híjar Valley Trail" },
+          desc: { es: "Paseo circular junto al embalse y el valle, apto para familias. Dificultad baja, firme de tierra compactada. Ruta de acceso libre, no necesita reserva.", en: "Circular walk beside the reservoir and the valley, suitable for families. Low difficulty, compacted earth surface. Free access, no booking needed." },
+          alt: { es: "Valle verde con un embalse tranquilo y montañas al fondo.", en: "Green valley with a calm reservoir and mountains in the background." }
+        }, 6, 180, 23, 1000 + 650),
+        mk({
+          id: "mirador-cueto-mogro", tipo: "pie", restringida: true, aforo: 10, hue: 30,
+          titulo: { es: "Mirador del Cueto Mogro", en: "Cueto Mogro Viewpoint" },
+          desc: { es: "Sendero de dificultad media hasta un mirador con vistas panorámicas. Salida guiada con parada para fotografía y explicación de la flora y fauna del entorno.", en: "Medium-difficulty trail to a viewpoint with panoramic views. Guided departure with a photography stop and an explanation of local flora and fauna." },
+          alt: { es: "Mirador de piedra al atardecer con montañas anaranjadas al fondo.", en: "Stone viewpoint at sunset with orange-tinted mountains behind." },
+          salidas: [dep("s1", "2026-12-13", "10:00"), dep("s2", "2027-01-10", "10:00"), dep("s3", "2027-01-17", "10:00")]
+        }, 7.2, 340, 35),
+        mk({
+          id: "senda-accesible-pradera", tipo: "pie", adaptada: true, restringida: false, hue: 170,
+          titulo: { es: "Senda accesible de la Pradera", en: "Accessible Meadow Trail" },
+          desc: { es: "Itinerario llano y señalizado con firme compactado, anchura mínima de 1,5 m, áreas de descanso con bancos cada 300 m y zona de aparcamiento reservada. Acceso libre.", en: "Flat, signposted itinerary with compacted surface, minimum width of 1.5 m, rest areas with benches every 300 m and reserved parking. Free access." },
+          alt: { es: "Camino ancho y llano de tierra compactada entre prados, con un banco al borde.", en: "Wide, flat compacted-earth path between meadows, with a bench at the edge." }
+        }, 1.8, 6, 47),
+        mk({
+          id: "mirador-accesible", tipo: "pie", adaptada: true, restringida: true, aforo: 6, hue: 190,
+          titulo: { es: "Mirador accesible con acompañamiento", en: "Accessible Viewpoint with Assistance" },
+          desc: { es: "Salida acompañada por personal de la estación hasta un mirador adaptado, con pendiente máxima del 6 % y firme estable. Plazas limitadas por la atención personalizada.", en: "Outing accompanied by resort staff to an adapted viewpoint, maximum slope 6% and stable surface. Limited places due to personalised assistance." },
+          alt: { es: "Mirador adaptado con barandilla baja y vistas a un valle amplio.", en: "Adapted viewpoint with a low railing and views over a wide valley." },
+          salidas: [dep("s1", "2026-12-20", "11:00"), dep("s2", "2027-01-17", "11:00")]
+        }, 2.4, 22, 59),
+        mk({
+          id: "caballo-pradera", tipo: "caballo", restringida: true, aforo: 8, hue: 95,
+          titulo: { es: "Paseo a caballo por la Pradera Alta", en: "Horseback Ride across the High Meadow" },
+          desc: { es: "Paseo guiado a caballo por praderas de altura. Apto para principiantes. Edad mínima orientativa: 10 años. Se entrega casco. No se requiere experiencia previa.", en: "Guided horseback ride across high meadows. Suitable for beginners. Indicative minimum age: 10 years. Helmet provided. No previous experience required." },
+          alt: { es: "Jinete a caballo cruzando una pradera de montaña con nubes bajas.", en: "Rider on horseback crossing a mountain meadow with low clouds." },
+          salidas: [dep("s1", "2026-12-12", "11:30"), dep("s2", "2026-12-26", "11:30"), dep("s3", "2027-01-09", "11:30")]
+        }, 8, 90, 71),
+        mk({
+          id: "caballo-hayedo", tipo: "caballo", restringida: true, aforo: 6, hue: 120,
+          titulo: { es: "Ruta a caballo por el Hayedo", en: "Horseback Route through the Beech Forest" },
+          desc: { es: "Ruta de mayor duración por el hayedo y los senderos de bajada. Se recomienda experiencia previa en equitación. Grupos reducidos.", en: "Longer route through the beech forest and the descent trails. Previous riding experience recommended. Small groups." },
+          alt: { es: "Camino bajo un bosque de hayas con luz entre las ramas.", en: "Path under a beech forest with light filtering through the branches." },
+          salidas: [dep("s1", "2026-12-19", "10:00"), dep("s2", "2027-01-16", "10:00")]
+        }, 12, 260, 83),
+        mk({
+          id: "bici-hijar", tipo: "bici", restringida: false, hue: 260,
+          titulo: { es: "Circuito en bici por el Valle de Híjar", en: "Híjar Valley Bike Loop" },
+          desc: { es: "Circuito para bicicleta de montaña por pistas anchas de tierra, dificultad baja-media. Imprescindible casco. Acceso libre, no necesita reserva.", en: "Mountain-bike loop on wide dirt tracks, low-medium difficulty. Helmet compulsory. Free access, no booking needed." },
+          alt: { es: "Ciclista en una pista de tierra junto a un valle verde.", en: "Cyclist on a dirt track beside a green valley." }
+        }, 14, 260, 97),
+        mk({
+          id: "bici-descenso", tipo: "bici", restringida: true, aforo: 10, hue: 300,
+          titulo: { es: "Salida guiada en bici de montaña", en: "Guided Mountain Bike Outing" },
+          desc: { es: "Salida guiada con subida y descenso técnico. Nivel medio-alto, bicicleta con suspensión y casco integral recomendados. Grupos reducidos con guía de la estación.", en: "Guided outing with a climb and a technical descent. Medium-high level, full-suspension bike and full-face helmet recommended. Small groups with a resort guide." },
+          alt: { es: "Ciclista descendiendo por un sendero de montaña con polvo en el aire.", en: "Cyclist descending a mountain trail with dust in the air." },
+          salidas: [dep("s1", "2026-12-27", "10:30"), dep("s2", "2027-01-10", "10:30")]
+        }, 18, 420, 109)
+      ];
+      const R = (id, rutaId, salidaId, dni, nombre, plazas, tel, email) => ({ id, rutaId, salidaId, dni, nombre, plazas, tel, email, estado: "Confirmada", creada: "2026-11-20T10:00:00" });
+      const reservations = [
+        R("AC-1001", "pico-tres-mares", "s1", "12345678Z", "Persona de ejemplo", 2, "600123456", "ejemplo@correo.test"),
+        R("AC-1002", "pico-tres-mares", "s1", "00000001R", "Relleno Uno", 4, "600000001", "uno@correo.test"),
+        R("AC-1003", "pico-tres-mares", "s1", "00000002W", "Relleno Dos", 3, "600000002", "dos@correo.test"),
+        R("AC-1004", "pico-tres-mares", "s1", "00000003A", "Relleno Tres", 2, "600000003", "tres@correo.test"),
+        R("AC-1005", "caballo-hayedo", "s1", "00000004G", "Relleno Cuatro", 6, "600000004", "cuatro@correo.test"),
+        R("AC-1006", "caballo-pradera", "s2", "12345678Z", "Persona de ejemplo", 1, "600123456", "ejemplo@correo.test"),
+        R("AC-1007", "mirador-cueto-mogro", "s1", "00000005M", "Relleno Cinco", 4, "600000005", "cinco@correo.test"),
+        R("AC-1008", "pt-lagunas-altas", "s1", "12345678Z", "Persona de ejemplo", 2, "600123456", "ejemplo@correo.test"),
+        R("AC-1009", "pt-lagunas-altas", "s1", "00000006Y", "Relleno Seis", 5, "600000006", "seis@correo.test")
+      ];
+
+      const pt = (o, sd) => Object.assign({ activa: true, aforo: 8, salidas: [] }, o);
+      const points = [
+        pt({
+          id: "pt-lagunas-altas", hue: 195, lat: 43.0205, lon: -4.3650, aforo: 8,
+          titulo: { es: "Humedal de las Lagunas Altas", en: "High Lakes Wetland" },
+          desc: { es: "Zona húmeda de altura con una pequeña laguna y turberas. Se puede observar desde un observatorio de madera accesible. Mejor al amanecer y a primera hora de la tarde. Se recomienda llevar prismáticos y ropa de abrigo.", en: "High-altitude wetland with a small lake and peat bogs. Birds can be watched from an accessible wooden hide. Best at dawn and early afternoon. Binoculars and warm clothes recommended." },
+          especies: { es: ["Collalba gris", "Acentor alpino", "Roquero rojo", "Bisbita alpino", "Chova piquigualda"], en: ["Northern wheatear", "Alpine accentor", "Common rock thrush", "Water pipit", "Alpine chough"] },
+          alt: { es: "Laguna de montaña al amanecer con un ave volando sobre el agua y cañas en la orilla.", en: "Mountain lake at dawn with a bird flying over the water and reeds on the shore." },
+          salidas: [{ id: "s1", fecha: "2026-12-13", hora: "08:30", aforo: 8 }, { id: "s2", fecha: "2027-01-17", hora: "08:30", aforo: 8 }]
+        }),
+        pt({
+          id: "pt-mirador-rapaces", hue: 25, lat: 43.0112, lon: -4.3481, aforo: 10,
+          titulo: { es: "Mirador de las Rapaces", en: "Raptor Viewpoint" },
+          desc: { es: "Mirador sobre un cortado rocoso donde nidifican y planean aves rapaces. Las mejores horas son a media mañana, con las térmicas. Jornadas guiadas con telescopios facilitados por la estación.", en: "Viewpoint over a rocky cliff where raptors nest and soar. Best at mid-morning, with the thermals. Guided sessions with telescopes provided by the resort." },
+          especies: { es: ["Buitre leonado", "Alimoche común", "Halcón peregrino", "Milano real", "Treparriscos"], en: ["Griffon vulture", "Egyptian vulture", "Peregrine falcon", "Red kite", "Wallcreeper"] },
+          alt: { es: "Cortado rocoso con tres buitres planeando bajo un cielo claro.", en: "Rocky cliff with three vultures gliding under a clear sky." },
+          salidas: [{ id: "s1", fecha: "2026-12-20", hora: "09:00", aforo: 10 }, { id: "s2", fecha: "2027-01-24", hora: "09:00", aforo: 10 }]
+        }),
+        pt({
+          id: "pt-hayedo-fria", hue: 130, lat: 42.9987, lon: -4.4012, aforo: 6,
+          titulo: { es: "Hayedo de la Fuente Fría", en: "Cold Spring Beech Forest" },
+          desc: { es: "Bosque de hayas con claros y un arroyo. Punto de visita libre, con un banco y un panel informativo. Se recomienda escuchar más que ver: muchas aves se detectan por el canto.", en: "Beech forest with clearings and a stream. Free-visit point with a bench and an information panel. Listen more than look: many birds are detected by their song." },
+          especies: { es: ["Pito negro", "Agateador común", "Herrerillo capuchino", "Pico picapinos", "Mirlo acuático"], en: ["Black woodpecker", "Short-toed treecreeper", "Crested tit", "Great spotted woodpecker", "White-throated dipper"] },
+          alt: { es: "Camino entre hayas con un pájaro posado en una rama baja.", en: "Path among beech trees with a bird perched on a low branch." }
+        })
+      ];
+      const restaurants = [
+        { id: "r1", activo: true, nombre: "Refugio-restaurante La Pradera", cocina: { es: "Cocina de montaña", en: "Mountain cuisine" }, desc: { es: "Platos de cuchara, carnes a la brasa y postres caseros a pie de pistas. Se recomienda reservar en fin de semana.", en: "Hearty stews, grilled meats and homemade desserts at the foot of the slopes. Booking recommended at weekends." }, direccion: "Base de la estación, s/n", tel: "942 000 001", horario: "10:00–19:00 (cerrado los martes)" },
+        { id: "r2", activo: true, nombre: "Mesón del Valle", cocina: { es: "Cocina cántabra tradicional", en: "Traditional Cantabrian cuisine" }, desc: { es: "Cocido montañés, quesos y miel de la comarca, y menú del día con productos locales.", en: "Cantabrian stew, local cheeses and honey, and a set menu with local produce." }, direccion: "Carretera del Valle, km 3", tel: "942 000 002", horario: "13:00–16:00 y 20:00–22:30" },
+        { id: "r3", activo: true, nombre: "Cafetería de la estación", cocina: { es: "Cafetería y bocadillos", en: "Café and sandwiches" }, desc: { es: "Desayunos, bocadillos y bebidas calientes. Opciones sin gluten y vegetarianas.", en: "Breakfasts, sandwiches and hot drinks. Gluten-free and vegetarian options." }, direccion: "Edificio principal, planta baja", tel: "942 000 003", horario: "08:30–17:30" }
+      ];
+      const events = [
+        { id: "e1", activo: true, titulo: { es: "Mercado de productores locales", en: "Local producers' market" }, fecha: "2026-12-12", hora: "11:00", lugar: "Explanada de la estación", desc: { es: "Quesos, miel, embutidos y dulces de la comarca, con degustación.", en: "Local cheeses, honey, cured meats and sweets, with tastings." } },
+        { id: "e2", activo: true, titulo: { es: "Taller de cocina de montaña", en: "Mountain cooking workshop" }, fecha: "2026-12-19", hora: "17:00", lugar: "Refugio-restaurante La Pradera", desc: { es: "Aprende a preparar un plato de cuchara tradicional con el cocinero del refugio. Plazas limitadas (consultar en el refugio).", en: "Learn to prepare a traditional stew with the refuge chef. Limited places (ask at the refuge)." } },
+        { id: "e3", activo: true, titulo: { es: "Cena de Nochevieja en el refugio", en: "New Year's Eve dinner at the refuge" }, fecha: "2026-12-31", hora: "20:30", lugar: "Refugio-restaurante La Pradera", desc: { es: "Menú especial con productos locales y música en directo.", en: "Special menu with local produce and live music." } },
+        { id: "e4", activo: true, titulo: { es: "Feria del queso y la miel", en: "Cheese and honey fair" }, fecha: "2027-01-16", hora: "10:30", lugar: "Mesón del Valle", desc: { es: "Feria con productores, catas guiadas y venta directa.", en: "Fair with producers, guided tastings and direct sales." } }
+      ];
+      return { v: 4, routes, reservations, restaurants, events, points, settings: { maxPlazas: 4 }, seq: 1100 };
+    }
+    function load() {
+      try { const raw = store.get("ac_db"); if (raw) { const d = JSON.parse(raw); if (d && d.v === 4) return d; } } catch (e) { }
+      return seed();
+    }
+    let db = load();
+    const save = () => store.set("ac_db", JSON.stringify(db));
+
+    /* ---------- Utilidades ---------- */
+    const LETRAS = "TRWAGMYFPDXBNJZSQVHLCKE";
+    function dniOk(v) { const m = /^(\d{8})([A-Za-z])$/.exec(v); if (!m) return "fmt"; return LETRAS[parseInt(m[1], 10) % 23] === m[2].toUpperCase() ? "ok" : "letter"; }
+    const maskDni = d => { d = String(d || "").toUpperCase(); return d.length === 9 ? "*****" + d.slice(5) : d; };
+    const locale = () => lang === "en" ? "en-GB" : "es-ES";
+    function fmtDT(s) { const d = new Date(s.fecha + "T" + s.hora); return new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(d); }
+    const isPast = s => new Date(s.fecha + "T" + s.hora) < new Date("2026-11-25T00:00:00");
+    const findRoute = id => db.routes.find(r => r.id === id);
+    const getPoint = id => db.points.find(r => r.id === id);
+    const getRoute = id => findRoute(id) || getPoint(id);   // actividad reservable: ruta o punto de aves
+    const tl = (o) => o[lang] || o.es;
+    const taken = (rid, sid) => db.reservations.filter(x => x.rutaId === rid && x.salidaId === sid && x.estado === "Confirmada").reduce((a, b) => a + b.plazas, 0);
+    const freeSeats = (r, s) => Math.max(0, (s.aforo ?? r.aforo) - taken(r.id, s.id));
+    function assignIds(old, list) {
+      const taken = new Set(old.map(o => o.id)); const out = list.map(n => { const m = old.find(o => o.fecha === n.fecha && o.hora === n.hora); return Object.assign({}, n, { id: m ? m.id : null }); });
+      let k = 1; out.forEach(n => { if (!n.id) { while (taken.has("s" + k)) k++; n.id = "s" + k; taken.add(n.id); } });
+      return out;
+    }
+    function fmtCoord(lat, lon) { const f = v => Math.abs(v).toLocaleString(locale(), { minimumFractionDigits: 4, maximumFractionDigits: 4 }); return f(lat) + "° " + (lat >= 0 ? "N" : "S") + ", " + f(lon) + "° " + (lon >= 0 ? "E" : (lang === "es" ? "O" : "W")); }
+    const live = (msg) => { const el = document.getElementById("live"); el.textContent = ""; setTimeout(() => { el.textContent = msg; }, 60); };
+    const tipoLabel = k => t("tipo_" + k);
+    const $ = (s, r = document) => r.querySelector(s);
+
+    function photoSvg(r, big) {
+      const h = r.hue, alt = tl(r.alt);
+      const h2 = (h + 40) % 360;
+      return `<svg viewBox="0 0 640 360" role="img" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="sky${r.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h},55%,78%)"/><stop offset="1" stop-color="hsl(${h2},60%,92%)"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#sky${r.id})"/>
+  <circle cx="520" cy="80" r="34" fill="#fff7d6" opacity=".9"/>
+  <path d="M0 250 120 120l80 90 90-140 130 170 70-80 150 120v100H0z" fill="hsl(${h},35%,40%)"/>
+  <path d="M120 120l30 33-24 8-28-16zM290 70l32 40-20 8-30-18z" fill="#fff" opacity=".85"/>
+  <path d="M0 300c120-40 240-30 340-10s200 20 300-20v90H0z" fill="hsl(${(h + 60) % 360},40%,32%)"/>
+  <path d="M120 360c60-70 120-60 160-100s60-30 80-40" fill="none" stroke="#f3e7c9" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+  </svg>`;
+    }
+    function badgesHtml(r) {
+      return `<div class="badges"><span class="badge b-${r.tipo}">${esc(tipoLabel(r.tipo))}</span>
+  ${r.adaptada ? `<span class="badge b-adap"><span aria-hidden="true">♿</span> ${esc(t("adaptada"))}</span>` : ""}
+  <span class="badge ${r.restringida ? "b-restr" : "b-libre"}"><span aria-hidden="true">${r.restringida ? "🔒" : "✔"}</span> ${esc(r.restringida ? t("restr_yes") : t("restr_no"))}</span></div>`;
+    }
+
+    /* ---------- Estado de la interfaz ---------- */
+    const ui = { filters: { tipo: "todas", restr: "todas", adap: false }, agenda: "todo", admin: { tab: "routes", editing: null, item: null, point: null, exportCsv: "", bRuta: "", bSalida: "" }, bq: bqInit(), lastBooking: null, msg: "" };
+    const NAV = [["inicio", "nav_home"], ["rutas", "nav_routes"], ["aves", "nav_birds"], ["agenda", "nav_agenda"], ["gastronomia", "nav_food"], ["reservas", "nav_booking"], ["personal", "nav_staff"]];
+
+    /* ---------- Vistas ---------- */
+    function viewInicio() {
+      const card = (k, h, p) => `<article class="card"><div class="body"><h3>${esc(t(h))}</h3><p>${esc(t(p))}</p><div class="actions"><a class="btn sec" href="#rutas" data-filter="${k}">${esc(t("home_ver"))}<span class="sr-only">: ${esc(t(h))}</span></a></div></div></article>`;
+      return {
+        title: t("t_home"), html: `
+  <section class="hero" aria-labelledby="h1"><h1 id="h1" tabindex="-1">${esc(t("home_h"))}</h1><p>${esc(t("home_p"))}</p>
+   <div class="row"><a class="btn" href="#rutas">${esc(t("home_cta1"))}</a><a class="btn sec" href="#agenda">${esc(t("home_ag_btn"))}</a></div></section>
+  <section aria-labelledby="h-tipos"><h2 id="h-tipos">${esc(t("nav_routes"))}</h2>
+   <div class="grid">${card("pie", "home_c1_h", "home_c1_p")}${card("caballo", "home_c2_h", "home_c2_p")}${card("bici", "home_c3_h", "home_c3_p")}</div></section>
+  <div class="grid" style="margin-top:2rem">
+   <section class="panel" aria-labelledby="h-ag"><h2 id="h-ag">${esc(t("home_ag_h"))}</h2><p>${esc(t("home_ag_p"))}</p><a class="btn sec" href="#agenda">${esc(t("home_ag_btn"))}</a></section>
+   <section class="panel" aria-labelledby="h-food"><h2 id="h-food">${esc(t("home_food"))}</h2><p>${esc(t("home_food_p"))}</p><a class="btn sec" href="#gastronomia">${esc(t("nav_food"))}</a></section>
+   <section class="panel" aria-labelledby="h-birds"><h2 id="h-birds">${esc(t("home_birds_h"))}</h2><p>${esc(t("home_birds_p"))}</p><a class="btn sec" href="#aves">${esc(t("home_birds_btn"))}</a></section></div>
+  <section class="panel" aria-labelledby="h-how"><h2 id="h-how">${esc(t("home_how"))}</h2>
+   <ol><li>${esc(t("home_how1"))}</li><li>${esc(t("home_how2"))}</li><li>${esc(t("home_how3"))}</li></ol>
+   <p><a class="btn" href="#reservas">${esc(t("home_cta2"))}</a></p></section>`
+      };
+    }
+
+    function routeCards() {
+      const f = ui.filters;
+      const list = db.routes.filter(r => r.activa && (f.tipo === "todas" || r.tipo === f.tipo) && (f.restr === "todas" || (f.restr === "si") === r.restringida) && (!f.adap || r.adaptada));
+      const cards = list.map(r => {
+        const st = rstats(r); return `<article class="card" aria-labelledby="rt-${r.id}">
+   <div class="photo">${photoSvg(r)}</div>
+   <div class="body"><h3 id="rt-${r.id}"><a href="#ruta-${r.id}">${esc(tl(r.titulo))}</a></h3>
+   ${badgesHtml(r)}
+   <p class="muted">${esc(st.dist)} km · ${esc(st.dur)} · ${st.asc} m ↑</p>
+   <p class="muted">${esc(tl(r.desc).slice(0, 110))}…</p>
+   <div class="actions"><a class="btn sec" href="#ruta-${r.id}" aria-label="${esc(t("see_route_aria", tl(r.titulo)))}">${esc(t("see_route"))}</a>
+   ${r.restringida ? `<a class="btn" href="#ruta-${r.id}-reservar" aria-label="${esc(t("book_aria", tl(r.titulo)))}">${esc(t("book"))}</a>` : ""}</div></div></article>`;
+      }).join("");
+      return { count: list.length, html: cards };
+    }
+    function viewRutas() {
+      const f = ui.filters; const rc = routeCards();
+      const radio = (name, val, label, cur) => `<label class="opt"><input type="radio" name="${name}" value="${val}" ${cur === val ? "checked" : ""}> ${esc(label)}</label>`;
+      return {
+        title: t("t_routes"), html: `
+  <h1 id="h1" tabindex="-1">${esc(t("routes_h"))}</h1>
+  <form class="panel" id="filters" aria-label="${esc(t("filters"))}"><div class="filters">
+   <fieldset><legend>${esc(t("f_tipo"))}</legend>
+    ${radio("tipo", "todas", t("f_all"), f.tipo)}${radio("tipo", "pie", t("tipo_pie"), f.tipo)}${radio("tipo", "caballo", t("tipo_caballo"), f.tipo)}${radio("tipo", "bici", t("tipo_bici"), f.tipo)}</fieldset>
+   <fieldset><legend>${esc(t("f_adap"))}</legend>
+    <label class="opt"><input type="checkbox" name="adap" ${f.adap ? "checked" : ""}> ${esc(t("f_adap_only"))}</label></fieldset>
+   <fieldset><legend>${esc(t("f_restr"))}</legend>
+    ${radio("restr", "todas", t("f_restr_all"), f.restr)}${radio("restr", "si", t("f_restr_yes"), f.restr)}${radio("restr", "no", t("f_restr_no"), f.restr)}</fieldset></div></form>
+  <p id="count" class="muted" role="status">${esc(t("results", rc.count))}</p>
+  <div class="grid" id="lista">${rc.html}</div>`
+      };
+    }
+
+    function trackSvg(r) {
+      const tr = r.track, st = rstats(r);
+      const lat0 = tr.reduce((a, q) => a + q[0], 0) / tr.length, k = Math.cos(lat0 * Math.PI / 180);
+      const xs = tr.map(q => q[1] * k), ys = tr.map(q => -q[0]);
+      const mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
+      const W = 640, H = 320, P = 28, sc = Math.min((W - 2 * P) / ((mxx - mnx) || 1e-9), (H - 2 * P) / ((mxy - mny) || 1e-9));
+      const ox = (W - (mxx - mnx) * sc) / 2, oy = (H - (mxy - mny) * sc) / 2;
+      const pts = tr.map((q, i) => [(xs[i] - mnx) * sc + ox, (ys[i] - mny) * sc + oy]);
+      const a = pts[0], z = pts[pts.length - 1];
+      return `<svg class="trk" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("r_track_alt", st))}" xmlns="http://www.w3.org/2000/svg">
+   <rect width="${W}" height="${H}" fill="#eef3f6"/><g stroke="#cfdbe3" stroke-width="1">${[1, 2, 3].map(i => `<line x1="${i * W / 4}" y1="0" x2="${i * W / 4}" y2="${H}"/>`).join("")}${[1, 2].map(i => `<line x1="0" y1="${i * H / 3}" x2="${W}" y2="${i * H / 3}"/>`).join("")}</g>
+   <polyline points="${pts.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ")}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+   <polyline points="${pts.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ")}" fill="none" stroke="#0b3c5d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="9" fill="#14602f" stroke="#fff" stroke-width="3"/><text x="${(a[0] + 13).toFixed(1)}" y="${(a[1] + 5).toFixed(1)}" font-size="15" font-weight="700" fill="#14202b">${esc(t("r_start"))}</text>
+   <circle cx="${z[0].toFixed(1)}" cy="${z[1].toFixed(1)}" r="9" fill="#9a4a05" stroke="#fff" stroke-width="3"/><text x="${(z[0] + 13).toFixed(1)}" y="${(z[1] + 5).toFixed(1)}" font-size="15" font-weight="700" fill="#14202b">${esc(t("r_end"))}</text></svg>`;
+    }
+    function profileSvg(r) {
+      const tr = r.track, st = rstats(r), W = 640, H = 170, PL = 44, PR = 12, PT = 12, PB = 26;
+      const span = (st.max - st.min) || 1, tot = st.distM || 1;
+      const pts = tr.map((q, i) => [PL + (st.cum[i] / tot) * (W - PL - PR), PT + (1 - (q[2] - st.min) / span) * (H - PT - PB)]);
+      const line = pts.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ");
+      return `<svg class="trk" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("r_prof_alt", st))}" xmlns="http://www.w3.org/2000/svg">
+   <rect width="${W}" height="${H}" fill="#eef3f6"/>
+   <polygon points="${PL},${H - PB} ${line} ${W - PR},${H - PB}" fill="#0b3c5d" opacity=".18"/>
+   <polyline points="${line}" fill="none" stroke="#0b3c5d" stroke-width="3" stroke-linejoin="round"/>
+   <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H - PB}" stroke="#46566a"/><line x1="${PL}" y1="${H - PB}" x2="${W - PR}" y2="${H - PB}" stroke="#46566a"/>
+   <g font-size="13" fill="#14202b"><text x="${PL - 6}" y="${PT + 10}" text-anchor="end">${st.max}</text><text x="${PL - 6}" y="${H - PB}" text-anchor="end">${st.min}</text>
+   <text x="${PL}" y="${H - 8}">0</text><text x="${W - PR}" y="${H - 8}" text-anchor="end">${esc(st.dist)} km</text><text x="${PL - 6}" y="${PT + 24}" text-anchor="end">m</text></g></svg>`;
+    }
+    function viewRuta(id, focusForm) {
+      const r = findRoute(id);
+      if (!r || !r.activa) return { title: t("r_notfound"), html: `<h1 id="h1" tabindex="-1">${esc(t("r_notfound"))}</h1><p>${esc(t("r_notfound_p"))}</p><p><a class="btn" href="#rutas">${esc(t("crumb_routes"))}</a></p>` };
+      const st = rstats(r);
+      const crumbs = `<nav class="breadcrumb" aria-label="${lang === "en" ? "Breadcrumb" : "Migas de pan"}"><ol><li><a href="#inicio">${esc(t("crumb_home"))}</a></li><li><a href="#rutas">${esc(t("crumb_routes"))}</a></li><li aria-current="page">${esc(tl(r.titulo))}</li></ol></nav>`;
+      const deps = r.restringida ? `<section class="panel" aria-labelledby="h-dep"><h2 id="h-dep">${esc(t("r_departures"))}</h2><div class="tablewrap"><table><caption class="sr-only">${esc(t("r_departures"))}</caption>
+   <thead><tr><th scope="col">${esc(t("th_date"))}</th><th scope="col">${esc(t("th_free"))}</th><th scope="col">${esc(t("th_state"))}</th></tr></thead><tbody id="dep-body">${depRows(r)}</tbody></table></div></section>`
+        : `<div class="notice ok">${esc(t("r_free_access"))}</div>`;
+      return {
+        title: tl(r.titulo), focusForm, html: `
+  ${crumbs}
+  <h1 id="h1" tabindex="-1">${esc(tl(r.titulo))}</h1>
+  <div class="two"><div><div class="photo">${photoSvg(r, true)}</div></div>
+   <div>${badgesHtml(r)}<p>${esc(tl(r.desc))}</p>
+   <h2 style="margin-top:1rem;font-size:1.2rem">${esc(t("r_data"))}</h2>
+   <dl class="facts"><dt>${esc(t("r_type"))}</dt><dd>${esc(tipoLabel(r.tipo))}${r.adaptada ? ", " + esc(t("adaptada")) : ""}</dd>
+    <dt>${esc(t("r_access"))}</dt><dd>${esc(r.restringida ? t("restr_yes") : t("restr_no"))}</dd>
+    <dt>${esc(t("r_dist"))}</dt><dd>${esc(st.dist)} km</dd><dt>${esc(t("r_gain"))}</dt><dd>${st.asc} m</dd>
+    <dt>${esc(t("r_alt"))}</dt><dd>${st.min} m / ${st.max} m</dd><dt>${esc(t("r_dur_est"))}</dt><dd>${esc(st.dur)}</dd>
+    ${r.restringida ? `<dt>${esc(t("r_cap"))}</dt><dd>${r.aforo}</dd>` : ""}</dl></div></div>
+  <section class="panel" aria-labelledby="h-trk"><h2 id="h-trk">${esc(t("r_track"))}</h2>
+   ${mapBox("route", trackSvg(r), { h: 380, label: t("map_label_route", tl(r.titulo)), track: r.track, markers: [{ lat: r.track[0][0], lon: r.track[0][1], kind: "route", glyph: "▶", title: t("r_start") }, { lat: r.track[r.track.length - 1][0], lon: r.track[r.track.length - 1][1], kind: "route", glyph: "■", title: t("r_end") }] })}
+   <h3 style="margin-top:1rem">${esc(t("r_profile"))}</h3>${profileSvg(r)}
+   <p class="hint">${esc(t("r_schem"))}</p>
+   <div class="row"><button type="button" class="btn" data-action="gpx" data-id="${esc(r.id)}">${esc(t("r_gpx"))}</button>
+   <button type="button" class="btn sec" data-action="leave" data-url="${esc(MAP_URL)}">${esc(t("r_ign"))}</button></div></section>
+  ${deps}
+  ${r.restringida ? `<section class="panel" id="reservar" aria-labelledby="h-bk"><h2 id="h-bk" tabindex="-1">${esc(t("bk_h"))}</h2><p>${esc(t("bk_intro"))}</p>${bookingForm(r)}</section>` : ""}`
+      };
+    }
+    function depRows(r) {
+      return r.salidas.map(s => {
+        const f = freeSeats(r, s); const past = isPast(s);
+        const state = past ? `<span class="badge">${esc(t("past"))}</span>` : f === 0 ? `<span class="badge b-full"><span aria-hidden="true">✖</span> ${esc(t("soldout"))}</span>` : `<span class="badge b-ok"><span aria-hidden="true">✔</span> ${esc(t("free_n", f))}</span>`;
+        return `<tr><th scope="row">${esc(fmtDT(s))}</th><td>${past ? "–" : f}</td><td>${state}</td></tr>`;
+      }).join("");
+    }
+    function salidaOptions(r) {
+      return `<option value="">${esc(t("f_choose"))}</option>` + r.salidas.filter(s => !isPast(s)).map(s => {
+        const f = freeSeats(r, s);
+        return `<option value="${s.id}" ${f === 0 ? "disabled" : ""}>${esc(fmtDT(s))} — ${esc(f === 0 ? t("soldout") : t("free_n", f))}</option>`;
+      }).join("");
+    }
+    const CODE_MIN = 10, CODE_TRIES = 5;
+    function bqInit() { return { step: "request", dni: "", email: "", code: null, expires: 0, tries: 0, mail: null, results: null, blocked: 0 }; }
+    function maskEmail(e) { const i = e.indexOf("@"); return i < 2 ? e : e[0] + "***" + e.slice(i); }
+    function field(id, label, input, hint) { return `<div class="field"><label for="${id}">${esc(label)}</label>${hint ? `<p class="hint" id="${id}-h">${esc(hint)}</p>` : ""}${input}<p class="err" id="${id}-e"></p></div>`; }
+    function bookingForm(r, kind) {
+      const mx = db.settings.maxPlazas;
+      const d = (id, extra = "") => `aria-describedby="${id}-e${extra}" `;
+      return `<div id="errsum" class="errsum" role="alert" tabindex="-1" hidden></div>
+  <form id="bk" data-ruta="${r.id}" data-kind="${kind || "ruta"}" novalidate>
+   ${field("f-salida", t(kind === "punto" ? "f_jornada" : "f_salida"), `<select id="f-salida" name="salida" required aria-required="true" ${d("f-salida")}>${salidaOptions(r)}</select>`)}
+   ${field("f-plazas", t("f_plazas"), `<input id="f-plazas" name="plazas" type="number" min="1" max="${mx}" value="1" inputmode="numeric" required aria-required="true" aria-describedby="f-plazas-h f-plazas-e" >`, t("f_max", mx))}
+   ${field("f-nombre", t("f_nombre"), `<input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-required="true" ${d("f-nombre")}>`)}
+   ${field("f-dni", t("f_dni"), `<input id="f-dni" name="dni" type="text" autocomplete="off" maxlength="9" required aria-required="true" aria-describedby="f-dni-h f-dni-e" spellcheck="false">`, t("f_dni_h"))}
+   ${field("f-tel", t("f_tel"), `<input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" ${d("f-tel")}>`)}
+   ${field("f-email", t("f_email"), `<input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="f-email-h f-email-e">`, t("f_email_h"))}
+   <div class="field"><label class="opt" for="f-consent" style="align-items:flex-start"><input id="f-consent" name="consent" type="checkbox" required aria-required="true" aria-describedby="f-consent-e"> <span>${esc(t("f_consent"))} <a href="#privacidad">${esc(t("foot_priv"))}</a></span></label><p class="err" id="f-consent-e"></p></div>
+   <div class="hp" aria-hidden="true"><label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+   <button class="btn" type="submit">${esc(t("bk_submit"))}</button>
+  </form>`;
+    }
+    function viewConfirm(b) {
+      const r = getRoute(b.rutaId), s = r.salidas.find(x => x.id === b.salidaId);
+      return `<div id="confirm" class="panel" role="status"><h2 id="h-ok" tabindex="-1">✔ ${esc(t("ok_h"))}</h2><p>${esc(t("ok_p"))}</p>
+   <dl class="facts"><dt>${esc(t("ok_code"))}</dt><dd class="mono">${esc(b.id)}</dd><dt>${esc(t("ok_route"))}</dt><dd>${esc(tl(r.titulo))}</dd><dt>${esc(t("ok_date"))}</dt><dd>${esc(fmtDT(s))}</dd><dt>${esc(t("ok_seats"))}</dt><dd>${b.plazas}</dd><dt>${esc(t("ok_dni"))}</dt><dd>${esc(maskDni(b.dni))}</dd></dl>
+   <p>${esc(t("ok_mail"))} <strong>${esc(b.email)}</strong></p>
+   <div class="row"><a class="btn" href="#reservas">${esc(t("ok_view"))}</a><button class="btn sec" type="button" data-action="again">${esc(t("ok_more"))}</button></div></div>`;
+    }
+
+    function viewReservas() {
+      const b = ui.bq; let body = "";
+      const blocked = b.blocked ? `<div class="notice bad" role="alert">${esc(t("bq_blocked", b.blocked))}</div>` : "";
+      if (b.step === "request") {
+        body = `<p>${esc(t("bq_p"))}</p><p class="notice warn">${esc(t("bq_demo"))}</p>${blocked}
+    <div id="errsum" class="errsum" role="alert" tabindex="-1" hidden></div>
+    <form class="panel" id="bq" novalidate>
+     ${field("q-dni", t("f_dni"), `<input id="q-dni" name="dni" type="text" maxlength="9" autocomplete="off" required aria-required="true" aria-describedby="q-dni-h q-dni-e" value="${esc(b.dni)}" spellcheck="false">`, t("f_dni_h"))}
+     ${field("q-email", t("bq_email"), `<input id="q-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="q-email-h q-email-e" value="${esc(b.email)}">`, t("bq_email_h"))}
+     <button class="btn" type="submit">${esc(t("bq_btn"))}</button></form>`;
+      } else if (b.step === "code") {
+        const mail = b.mail ? `<dl class="facts"><dt>${esc(t("bq_mail_to"))}</dt><dd>${esc(b.mail.to)}</dd><dt>${esc(t("bq_mail_subject"))}</dt><dd>${esc(t("bq_mail_subj"))}</dd></dl><p>${esc(t("bq_mail_body", b.mail.code, CODE_MIN))}</p>` : `<p>${esc(t("bq_mail_none"))}</p>`;
+        body = `<h2 id="h-code" tabindex="-1" style="margin-top:0">${esc(t("bq_code_h"))}</h2>
+    <p>${esc(t("bq_sent", maskEmail(b.email), CODE_MIN))}</p>${blocked}
+    <section class="panel" style="border-style:dashed" aria-labelledby="h-mail"><h3 id="h-mail" style="margin-top:0">${esc(t("bq_mail_h"))}</h3>${mail}</section>
+    <div id="errsum" class="errsum" role="alert" tabindex="-1" hidden></div>
+    <form class="panel" id="bqc" novalidate>
+     ${field("q-code", t("bq_code"), `<input id="q-code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required aria-required="true" aria-describedby="q-code-h q-code-e" style="max-width:12rem">`, t("bq_code_hint"))}
+     <div class="row"><button class="btn" type="submit">${esc(t("bq_verify"))}</button>
+     <button class="btn sec" type="button" data-action="bq-resend">${esc(t("bq_resend"))}</button>
+     <button class="btn sec" type="button" data-action="bq-change">${esc(t("bq_change"))}</button></div></form>`;
+      } else {
+        body = `<p><button class="btn sec" type="button" data-action="bq-new">${esc(t("bq_new"))}</button></p><div id="bq-out" aria-live="polite">${bqResults()}</div>`;
+      }
+      return { title: t("t_booking"), html: `<h1 id="h1" tabindex="-1">${esc(t("bq_h"))}</h1>${body}` };
+    }
+    function bqResults() {
+      const res = ui.bq.results; if (res === null) return "";
+      if (res.blocked) return `<div class="notice bad">${esc(t("bq_blocked", res.blocked))}</div>`;
+      if (res.length === 0) return `<div class="notice">${esc(t("bq_none"))}</div>`;
+      const rows = res.map(x => {
+        const r = getRoute(x.rutaId); const s = r.salidas.find(z => z.id === x.salidaId); const act = x.estado === "Confirmada" && !isPast(s);
+        return `<tr><th scope="row">${esc(tl(r.titulo))}</th><td>${esc(fmtDT(s))}</td><td>${x.plazas}</td><td><span class="badge ${x.estado === "Confirmada" ? "b-ok" : "b-full"}">${esc(x.estado === "Confirmada" ? t("st_conf") : t("st_canc"))}</span></td><td class="mono">${esc(x.id)}</td>
+   <td>${act ? `<button type="button" class="btn danger" data-action="cancel" data-id="${x.id}" aria-label="${esc(t("bq_cancel_aria", tl(r.titulo), fmtDT(s)))}">${esc(t("bq_cancel"))}</button>` : "–"}</td></tr>`;
+      }).join("");
+      return `<h2 id="h-res">${esc(t("bq_found", res.length, maskDni(ui.bq.dni)))}</h2><div class="tablewrap"><table><caption class="sr-only">${esc(t("bq_h"))}</caption>
+  <thead><tr><th scope="col">${esc(t("th_activity"))}</th><th scope="col">${esc(t("th_date"))}</th><th scope="col">${esc(t("th_seats"))}</th><th scope="col">${esc(t("th_state"))}</th><th scope="col">${esc(t("th_code"))}</th><th scope="col">${esc(t("th_actions"))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+
+    const TODAY = new Date("2026-11-25T00:00:00");
+    const evPast = e => new Date(e.fecha + "T" + e.hora) < TODAY;
+    function fmtDay(iso) { return new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso + "T12:00:00")); }
+    function evCard(e) {
+      return `<article class="card" aria-labelledby="ev-${e.id}"><div class="body"><span class="badge b-ev" style="align-self:flex-start">${esc(t("ag_event_tag"))}</span><h3 id="ev-${e.id}">${esc(tl(e.titulo))}</h3>
+   <p><strong>${esc(fmtDT(e))}</strong><br>${esc(t("ag_place"))}: ${esc(e.lugar)}</p><p>${esc(tl(e.desc))}</p></div></article>`;
+    }
+    function viewGastro() {
+      const rest = db.restaurants.filter(x => x.activo), evs = db.events.filter(x => x.activo && !evPast(x)).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+      return {
+        title: t("t_food"), html: `<h1 id="h1" tabindex="-1">${esc(t("food_h"))}</h1><p>${esc(t("food_intro"))}</p>
+  <section aria-labelledby="h-rest"><h2 id="h-rest">${esc(t("food_rest"))}</h2>
+   ${rest.length ? `<div class="grid">${rest.map(x => `<article class="card" aria-labelledby="rs-${x.id}"><div class="body"><h3 id="rs-${x.id}">${esc(x.nombre)}</h3><p class="muted">${esc(tl(x.cocina))}</p><p>${esc(tl(x.desc))}</p>
+    <dl class="facts"><dt>${esc(t("rest_addr"))}</dt><dd>${esc(x.direccion)}</dd><dt>${esc(t("rest_phone"))}</dt><dd>${esc(x.tel)}</dd><dt>${esc(t("rest_hours"))}</dt><dd>${esc(x.horario)}</dd></dl></div></article>`).join("")}</div>` : `<p>${esc(t("food_none_rest"))}</p>`}</section>
+  <section aria-labelledby="h-evs"><h2 id="h-evs">${esc(t("food_ev"))}</h2>
+   ${evs.length ? `<div class="grid">${evs.map(evCard).join("")}</div>` : `<p>${esc(t("food_none_ev"))}</p>`}
+   <p style="margin-top:1rem"><a class="btn" href="#agenda">${esc(t("food_ev_all"))}</a></p></section>`
+      };
+    }
+    function agendaData() {
+      const k = ui.agenda, items = [];
+      if (k === "todo" || k === "rutas") db.routes.filter(r => r.activa && r.restringida).forEach(r => r.salidas.forEach(sa => { if (!isPast(sa)) items.push({ type: "ruta", r, s: sa, fecha: sa.fecha, hora: sa.hora }); }));
+      if (k === "todo" || k === "aves") db.points.filter(x => x.activa).forEach(x => x.salidas.forEach(sa => { if (!isPast(sa)) items.push({ type: "jornada", r: x, s: sa, fecha: sa.fecha, hora: sa.hora }); }));
+      if (k === "todo" || k === "eventos") db.events.filter(e => e.activo && !evPast(e)).forEach(e => items.push({ type: "ev", e, fecha: e.fecha, hora: e.hora }));
+      items.sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+      const days = {}; items.forEach(i => (days[i.fecha] = days[i.fecha] || []).push(i));
+      const seats = (i) => { const f = freeSeats(i.r, i.s); return f === 0 ? `<span class="badge b-full"><span aria-hidden="true">✖</span> ${esc(t("soldout"))}</span>` : `<span class="badge b-ok"><span aria-hidden="true">✔</span> ${esc(t("free_n", f))}</span>`; };
+      const html = Object.keys(days).map((d, idx) => `<section aria-labelledby="day-${idx}"><h2 id="day-${idx}">${esc(fmtDay(d))}</h2><ul class="ag-list">${days[d].map(i => {
+        if (i.type === "ev") return `<li class="ag-item"><div class="ag-time">${esc(i.hora)}</div><div><span class="badge b-ev">${esc(t("ag_event_tag"))}</span><h3>${esc(tl(i.e.titulo))}</h3><p>${esc(t("ag_place"))}: ${esc(i.e.lugar)}</p><p class="muted">${esc(tl(i.e.desc))}</p></div></li>`;
+        const tt = tl(i.r.titulo), isJ = i.type === "jornada", href = (isJ ? "#punto-" : "#ruta-") + i.r.id, f = freeSeats(i.r, i.s);
+        return `<li class="ag-item"><div class="ag-time">${esc(i.hora)}</div><div>${isJ ? `<span class="badge b-bird">${esc(t("ag_jornada_tag"))}</span>` : `<span class="badge b-${i.r.tipo}">${esc(t("ag_route_tag"))} · ${esc(tipoLabel(i.r.tipo))}</span>`}${i.r.adaptada ? ` <span class="badge b-adap"><span aria-hidden="true">♿</span> ${esc(t("adaptada"))}</span>` : ""}
+     <h3><a href="${href}">${esc(tt)}</a></h3><p>${seats(i)}</p>
+     ${f > 0 ? `<a class="btn" href="${href}-reservar" aria-label="${esc(t("ag_reserve", tt))}">${esc(t("book"))}</a>` : ""}</div></li>`;
+      }).join("")}</ul></section>`).join("");
+      return { count: items.length, html };
+    }
+    function viewAgenda() {
+      const a = agendaData(); const radio = (v, l) => `<label class="opt"><input type="radio" name="ag" value="${v}" ${ui.agenda === v ? "checked" : ""}> ${esc(l)}</label>`;
+      return {
+        title: t("t_agenda"), html: `<h1 id="h1" tabindex="-1">${esc(t("ag_h"))}</h1><p>${esc(t("ag_p"))}</p>
+  <form class="panel" id="agfilters"><fieldset><legend>${esc(t("ag_filter"))}</legend>${radio("todo", t("ag_all"))}${radio("rutas", t("ag_routes"))}${radio("aves", t("ag_birds"))}${radio("eventos", t("ag_events"))}</fieldset></form>
+  <p id="ag-count" class="muted" role="status">${esc(t("ag_count", a.count))}</p>
+  <div id="ag-list">${a.html}</div><p class="hint">${esc(t("ag_note"))}</p>`
+      };
+    }
+
+    function pointSvg(p) {
+      const h = p.hue, alt = tl(p.alt);
+      return `<svg viewBox="0 0 640 360" role="img" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="sk${p.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h},60%,82%)"/><stop offset="1" stop-color="hsl(${(h + 30) % 360},70%,94%)"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#sk${p.id})"/>
+  <circle cx="110" cy="90" r="30" fill="#fff6d6" opacity=".9"/>
+  <path d="M0 240 100 170l90 50 110-80 120 90 90-50 130 60v120H0z" fill="hsl(${h},28%,52%)"/>
+  <rect y="240" width="640" height="120" fill="hsl(${h},45%,48%)"/>
+  <path d="M0 270c80 8 160-8 240 0s160 10 240 0 120-6 160 0" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+  <g stroke="hsl(${(h + 60) % 360},40%,25%)" stroke-width="4" stroke-linecap="round"><path d="M40 340V280M60 340V268M82 340V286M560 340V276M584 340V262M606 340V284"/></g>
+  <path d="M380 130c20-34 52-34 70-6 18-28 50-28 72 6-28-10-48-6-72 8-24-14-44-18-70-8z" fill="#14202b"/>
+  <circle cx="448" cy="130" r="5" fill="#14202b"/></svg>`;
+    }
+    function viewAves() {
+      const pts = db.points.filter(x => x.activa); const next = [];
+      pts.forEach(x => x.salidas.forEach(sa => { if (!isPast(sa)) next.push({ p: x, s: sa }); }));
+      next.sort((a, b) => (a.s.fecha + a.s.hora).localeCompare(b.s.fecha + b.s.hora));
+      const cards = pts.map(x => {
+        const has = x.salidas.some(sa => !isPast(sa)); const sp = tl(x.especies).slice(0, 3).join(", ");
+        return `<article class="card" aria-labelledby="pt-${x.id}"><div class="photo">${pointSvg(x)}</div><div class="body">
+     <h3 id="pt-${x.id}"><a href="#punto-${x.id}">${esc(tl(x.titulo))}</a></h3>
+     <div class="badges"><span class="badge ${has ? "b-bird" : "b-libre"}"><span aria-hidden="true">${has ? "🔒" : "✔"}</span> ${esc(has ? t("bd_has_sessions") : t("bd_free_visit"))}</span></div>
+     <p class="muted">${esc(t("bd_coords"))}: ${esc(fmtCoord(x.lat, x.lon))}</p><p class="muted">${esc(sp)}…</p>
+     <div class="actions"><a class="btn sec" href="#punto-${x.id}" aria-label="${esc(t("bd_see_aria", tl(x.titulo)))}">${esc(t("bd_see"))}</a>
+     ${has ? `<a class="btn" href="#punto-${x.id}-reservar" aria-label="${esc(t("book_aria", tl(x.titulo)))}">${esc(t("book"))}</a>` : ""}</div></div></article>`;
+      }).join("");
+      const nextHtml = next.slice(0, 4).map(i => `<li class="ag-item"><div class="ag-time">${esc(i.s.hora)}</div><div><strong>${esc(fmtDay(i.s.fecha))}</strong><h3><a href="#punto-${i.p.id}">${esc(tl(i.p.titulo))}</a></h3><p>${esc(t("free_n", freeSeats(i.p, i.s)))}</p></div></li>`).join("");
+      return {
+        title: t("t_birds"), html: `<h1 id="h1" tabindex="-1">${esc(t("birds_h"))}</h1><p>${esc(t("birds_p"))}</p>
+  ${pts.length ? `<section aria-labelledby="h-map"><h2 id="h-map" class="sr-only">${esc(t("bd_loc_h"))}</h2>${mapBox("birds", locatorSvg(pts.map(x => ({ id: x.id, lat: x.lat, lon: x.lon, title: tl(x.titulo) })), null), { h: 360, label: t("map_label_points"), markers: pts.map(x => ({ lat: x.lat, lon: x.lon, kind: "bird", glyph: "🐦", title: tl(x.titulo), href: "#punto-" + x.id })) })}<p class="hint">${esc(t("map_note"))}</p></section>
+  <div class="grid">${cards}</div>` : `<p>${esc(t("bd_none"))}</p>`}
+  <section style="margin-top:2rem" aria-labelledby="h-nx"><h2 id="h-nx">${esc(t("bd_next"))}</h2>${nextHtml ? `<ul class="ag-list">${nextHtml}</ul>` : `<p>${esc(t("bd_none_sessions"))}</p>`}
+   <p><a class="btn sec" href="#agenda">${esc(t("bd_next_all"))}</a></p></section>`
+      };
+    }
+    function viewPunto(id, focusForm) {
+      const p = getPoint(id);
+      if (!p || !p.activa) return { title: t("bd_notfound"), html: `<h1 id="h1" tabindex="-1">${esc(t("bd_notfound"))}</h1><p><a class="btn" href="#aves">${esc(t("crumb_birds"))}</a></p>` };
+      const up = p.salidas.filter(sa => !isPast(sa));
+      const crumbs = `<nav class="breadcrumb" aria-label="${lang === "en" ? "Breadcrumb" : "Migas de pan"}"><ol><li><a href="#inicio">${esc(t("crumb_home"))}</a></li><li><a href="#aves">${esc(t("crumb_birds"))}</a></li><li aria-current="page">${esc(tl(p.titulo))}</li></ol></nav>`;
+      const ses = p.salidas.length ? `<section class="panel" aria-labelledby="h-dep"><h2 id="h-dep">${esc(t("bd_session_h"))}</h2><div class="tablewrap"><table><caption class="sr-only">${esc(t("bd_session_h"))}</caption>
+   <thead><tr><th scope="col">${esc(t("th_date"))}</th><th scope="col">${esc(t("th_free"))}</th><th scope="col">${esc(t("th_state"))}</th></tr></thead><tbody id="dep-body">${depRows(p)}</tbody></table></div></section>`
+        : `<div class="notice ok">${esc(t("bd_none_sessions"))}</div>`;
+      return {
+        title: tl(p.titulo), focusForm, html: `${crumbs}<h1 id="h1" tabindex="-1">${esc(tl(p.titulo))}</h1>
+  <div class="two"><div><div class="photo">${pointSvg(p)}</div></div>
+   <div><p>${esc(tl(p.desc))}</p>
+    <dl class="facts"><dt>${esc(t("bd_coords"))}</dt><dd>${esc(fmtCoord(p.lat, p.lon))}</dd></dl>
+    <h2 style="font-size:1.2rem;margin-top:1rem">${esc(t("bd_species"))}</h2><ul>${tl(p.especies).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <button type="button" class="btn sec" data-action="leave" data-url="${esc(MAP_URL)}">${esc(t("r_ign"))}</button></div></div>
+  <section class="panel" aria-labelledby="h-loc"><h2 id="h-loc">${esc(t("bd_loc_h"))}</h2>
+   ${mapBox("pt", locatorSvg([{ id: p.id, lat: p.lat, lon: p.lon, title: tl(p.titulo) }], p.id), { h: 340, label: t("map_label_point", tl(p.titulo)), markers: [{ lat: p.lat, lon: p.lon, kind: "bird", glyph: "🐦", title: tl(p.titulo) }] })}
+   <p class="hint">${esc(t("bd_coords"))}: ${esc(fmtCoord(p.lat, p.lon))}. ${esc(t("map_note"))}</p></section>
+  ${ses}
+  ${up.length ? `<section class="panel" id="reservar" aria-labelledby="h-bk"><h2 id="h-bk" tabindex="-1">${esc(t("bd_book_h"))}</h2><p>${esc(t("bk_intro"))}</p>${bookingForm(p, "punto")}</section>` : ""}`
+      };
+    }
+
+    /* ----- Administración ----- */
+    function viewPersonal() {
+      const role = sess.get("ac_role");
+      if (!role) return {
+        title: t("t_staff"), html: `<h1 id="h1" tabindex="-1">${esc(t("st_h"))}</h1><p class="notice warn">${esc(t("st_prop"))}</p><p>${esc(t("st_login_p"))}</p>
+   <form class="panel" id="login"><fieldset><legend>${esc(t("st_profile"))}</legend>
+    <label class="opt"><input type="radio" name="role" value="staff" checked> ${esc(t("st_staff"))}</label><br>
+    <label class="opt"><input type="radio" name="role" value="admin"> ${esc(t("st_admin"))}</label></fieldset>
+    <p><button class="btn" type="submit">${esc(t("st_enter"))}</button></p></form>`
+      };
+      const a = ui.admin;
+      const tabs = [["routes", "st_tab_routes"], ["birds", "st_tab_birds"], ["book", "st_tab_book"], ["rest", "st_tab_rest"], ["ev", "st_tab_ev"]].concat(role === "admin" ? [["users", "st_tab_users"]] : []);
+      const tabBtns = tabs.map(([k, l]) => `<button type="button" class="btn ${a.tab === k ? "" : "sec"}" data-action="tab" data-tab="${k}" aria-pressed="${a.tab === k}">${esc(t(l))}</button>`).join("");
+      let body = "";
+      if (a.tab === "routes") body = a.editing !== null ? adminForm() : adminRoutes();
+      else if (a.tab === "birds") body = a.point !== null ? pointForm() : pointList();
+      else if (a.tab === "book") body = adminBook();
+      else if (a.tab === "rest" || a.tab === "ev") body = a.item ? itemForm(a.tab) : itemList(a.tab);
+      else body = role === "admin" ? `<div class="panel"><p>${esc(t("st_users_p"))}</p></div>` : `<div class="notice bad">${esc(t("st_denied"))}</div>`;
+      return {
+        title: t("t_staff"), html: `<h1 id="h1" tabindex="-1">${esc(t("st_h"))}</h1><p class="notice warn">${esc(t("st_prop"))}</p>
+   <div class="row" style="align-items:center;margin-bottom:1rem"><p style="margin:0">${esc(t("st_as", role === "admin" ? t("st_admin") : t("st_staff")))}</p><button class="btn sec" type="button" data-action="logout">${esc(t("st_exit"))}</button></div>
+   <div class="tabs" role="group" aria-label="${esc(t("st_h"))}">${tabBtns}</div><div id="admin-msg" role="status" class="notice ok" ${ui.msg ? "" : "hidden"}>${esc(ui.msg)}</div><div id="admin-body">${body}</div>`
+      };
+    }
+    function adminRoutes() {
+      const rows = db.routes.map(r => `<tr><th scope="row">${esc(tl(r.titulo))}</th><td>${esc(tipoLabel(r.tipo))}${r.adaptada ? "<br>♿ " + esc(t("adaptada")) : ""}</td><td>${esc(r.restringida ? t("restr_yes") : t("restr_no"))}</td><td>${r.restringida ? r.aforo : "–"}</td><td>${esc(rstats(r).dist)} km · ${r.track.length}</td><td><span class="badge ${r.activa ? "b-ok" : "b-full"}">${esc(r.activa ? t("st_active") : t("st_inactive"))}</span></td>
+   <td><div class="row"><button class="btn sec" type="button" data-action="edit" data-id="${r.id}" aria-label="${esc(t("st_edit_aria", tl(r.titulo)))}">${esc(t("st_edit"))}</button>
+   <button class="btn ${r.activa ? "danger" : "sec"}" type="button" data-action="toggle" data-id="${r.id}" aria-label="${esc(t(r.activa ? "st_off_aria" : "st_on_aria", tl(r.titulo)))}">${esc(r.activa ? t("st_off") : t("st_on"))}</button></div></td></tr>`).join("");
+      return `<p><button class="btn" type="button" data-action="new">+ ${esc(t("st_new"))}</button></p><div class="tablewrap"><table><caption class="sr-only">${esc(t("st_tab_routes"))}</caption>
+  <thead><tr><th scope="col">${esc(t("th_route"))}</th><th scope="col">${esc(t("r_type"))}</th><th scope="col">${esc(t("r_access"))}</th><th scope="col">${esc(t("r_cap"))}</th><th scope="col">${esc(t("th_track"))}</th><th scope="col">${esc(t("th_state"))}</th><th scope="col">${esc(t("th_actions"))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    function adminForm() {
+      const id = ui.admin.editing; const nw = id === "new";
+      const r = nw ? { tipo: "pie", adaptada: false, restringida: true, aforo: 10, titulo: { es: "", en: "" }, desc: { es: "", en: "" }, alt: { es: "", en: "" }, salidas: [], track: null } : getRoute(id);
+      const deps = r.salidas.map(s => s.fecha + " " + s.hora).join("\n");
+      const sel = (v) => r.tipo === v ? "selected" : "";
+      return `<div id="errsum" class="errsum" role="alert" tabindex="-1" hidden></div>
+  <form class="panel" id="rf" data-id="${esc(id)}" novalidate><h2 id="h-rf" tabindex="-1">${esc(nw ? t("st_form_new") : t("st_form_edit"))}</h2>
+   ${field("a-tes", t("st_title_es"), `<input id="a-tes" type="text" value="${esc(r.titulo.es)}" aria-describedby="a-tes-e" required aria-required="true">`)}
+   ${field("a-ten", t("st_title_en"), `<input id="a-ten" type="text" value="${esc(r.titulo.en)}" aria-describedby="a-ten-e" required aria-required="true">`)}
+   ${field("a-tipo", t("f_tipo"), `<select id="a-tipo" aria-describedby="a-tipo-e"><option value="pie" ${sel("pie")}>${esc(t("tipo_pie"))}</option><option value="caballo" ${sel("caballo")}>${esc(t("tipo_caballo"))}</option><option value="bici" ${sel("bici")}>${esc(t("tipo_bici"))}</option></select>`)}
+   <div class="field" id="a-adap-wrap" ${r.tipo === "pie" ? "" : "hidden"}><label class="opt"><input id="a-adap" type="checkbox" ${r.adaptada ? "checked" : ""}> ${esc(t("st_adap_c"))}</label></div>
+   <div class="field"><label class="opt"><input id="a-restr" type="checkbox" ${r.restringida ? "checked" : ""}> ${esc(t("st_restr"))}</label></div>
+   ${field("a-cap", t("st_cap"), `<input id="a-cap" type="number" min="1" value="${r.aforo || ""}" aria-describedby="a-cap-e">`)}
+   ${field("a-des", t("st_desc_es"), `<textarea id="a-des" aria-describedby="a-des-e" required aria-required="true">${esc(r.desc.es)}</textarea>`)}
+   ${field("a-den", t("st_desc_en"), `<textarea id="a-den" aria-describedby="a-den-e" required aria-required="true">${esc(r.desc.en)}</textarea>`)}
+   ${field("a-gpx", t("st_gpx"), `<input id="a-gpx" type="file" accept=".gpx,application/gpx+xml,text/xml,application/xml" ${nw ? 'required aria-required="true"' : ""} aria-describedby="a-gpx-h a-gpx-e">`, t("st_gpx_h") + (r.track ? " " + t("st_gpx_info", r.track.length) : ""))}
+   ${field("a-foto", t("st_photo"), `<input id="a-foto" type="file" accept="image/*" aria-describedby="a-foto-h a-foto-e">`, t("st_photo_h"))}
+   ${field("a-altes", t("st_alt_es"), `<textarea id="a-altes" aria-describedby="a-altes-h a-altes-e" required aria-required="true">${esc(r.alt.es)}</textarea>`, t("st_alt_h"))}
+   ${field("a-alten", t("st_alt_en"), `<textarea id="a-alten" aria-describedby="a-alten-e" required aria-required="true">${esc(r.alt.en)}</textarea>`)}
+   ${field("a-dep", t("st_dep"), `<textarea id="a-dep" aria-describedby="a-dep-h a-dep-e">${esc(deps)}</textarea>`, t("st_dep_h"))}
+   <div class="row"><button class="btn" type="submit">${esc(t("st_save"))}</button><button class="btn sec" type="button" data-action="cancel-edit">${esc(t("st_cancel"))}</button></div></form>`;
+    }
+    function pointList() {
+      const rows = db.points.map(x => {
+        const n = x.salidas.filter(sa => !isPast(sa)).length; const nm = tl(x.titulo);
+        return `<tr><th scope="row">${esc(nm)}</th><td>${esc(fmtCoord(x.lat, x.lon))}</td><td>${n}</td><td><span class="badge ${x.activa ? "b-ok" : "b-full"}">${esc(x.activa ? t("st_active") : t("st_inactive"))}</span></td>
+    <td><div class="row"><button class="btn sec" type="button" data-action="pt-edit" data-id="${x.id}" aria-label="${esc(t("st_edit_aria", nm))}">${esc(t("st_edit"))}</button>
+    <button class="btn ${x.activa ? "danger" : "sec"}" type="button" data-action="pt-toggle" data-id="${x.id}" aria-label="${esc(t(x.activa ? "st_off_aria" : "st_on_aria", nm))}">${esc(x.activa ? t("st_off") : t("st_on"))}</button></div></td></tr>`;
+      }).join("");
+      return `<p><button class="btn" type="button" data-action="pt-new">+ ${esc(t("st_new_point"))}</button></p><div class="tablewrap"><table><caption class="sr-only">${esc(t("st_tab_birds"))}</caption>
+  <thead><tr><th scope="col">${esc(t("th_name2"))}</th><th scope="col">${esc(t("th_coords"))}</th><th scope="col">${esc(t("th_next_ses"))}</th><th scope="col">${esc(t("th_state"))}</th><th scope="col">${esc(t("th_actions"))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    function pointForm() {
+      const id = ui.admin.point, nw = id === "new";
+      const x = nw ? { titulo: { es: "", en: "" }, lat: "", lon: "", desc: { es: "", en: "" }, especies: { es: [], en: [] }, alt: { es: "", en: "" }, salidas: [] } : getPoint(id);
+      const inp = (i, l, v, h) => field(i, l, `<input id="${i}" type="text" value="${esc(v)}" aria-describedby="${h ? i + "-h " : ""}${i}-e" required aria-required="true">`, h);
+      const ta = (i, l, v, h, req = true) => field(i, l, `<textarea id="${i}" aria-describedby="${h ? i + "-h " : ""}${i}-e" ${req ? 'required aria-required="true"' : ""}>${esc(v)}</textarea>`, h);
+      const ses = x.salidas.map(sa => sa.fecha + " " + sa.hora + " " + sa.aforo).join("\n");
+      return `<div id="errsum" class="errsum" role="alert" tabindex="-1" hidden></div>
+  <form class="panel" id="ptf" data-id="${esc(id)}" novalidate><h2 id="h-rf" tabindex="-1">${esc(t(nw ? "st_form_pt_new" : "st_form_pt_edit"))}</h2>
+   ${inp("p-tes", t("st_title_es"), x.titulo.es)}${inp("p-ten", t("st_title_en"), x.titulo.en)}
+   ${inp("p-lat", t("pt_lat"), x.lat, t("pt_lat_h"))}${inp("p-lon", t("pt_lon"), x.lon, t("pt_lon_h"))}
+   ${ta("p-des", t("st_desc_es"), x.desc.es)}${ta("p-den", t("st_desc_en"), x.desc.en)}
+   ${ta("p-esp", t("pt_sp_es"), x.especies.es.join("\n"))}${ta("p-een", t("pt_sp_en"), x.especies.en.join("\n"))}
+   ${field("p-foto", t("st_photo"), `<input id="p-foto" type="file" accept="image/*" aria-describedby="p-foto-h p-foto-e">`, t("st_photo_h"))}
+   ${ta("p-altes", t("st_alt_es"), x.alt.es, t("st_alt_h"))}${ta("p-alten", t("st_alt_en"), x.alt.en)}
+   ${ta("p-ses", t("pt_ses"), ses, t("pt_ses_h"), false)}
+   <div class="row"><button class="btn" type="submit">${esc(t("st_save"))}</button><button class="btn sec" type="button" data-action="pt-cancel">${esc(t("st_cancel"))}</button></div></form>`;
+    }
+    function savePoint(form) {
+      const g = id => (document.getElementById(id).value || "").trim(); const errs = [];
+      [["p-tes", "st_title_es"], ["p-ten", "st_title_en"], ["p-lat", "pt_lat"], ["p-lon", "pt_lon"], ["p-des", "st_desc_es"], ["p-den", "st_desc_en"], ["p-esp", "pt_sp_es"], ["p-een", "pt_sp_en"], ["p-altes", "st_alt_es"], ["p-alten", "st_alt_en"]].forEach(([id, k]) => { if (!g(id)) errs.push({ id, msg: t("e_req", t(k).replace(" *", "").replace(/,.*$/, "")) }); });
+      const num = v => parseFloat(String(v).replace(",", "."));
+      const lat = num(g("p-lat")), lon = num(g("p-lon"));
+      if (g("p-lat") && !(isFinite(lat) && Math.abs(lat) <= 90)) errs.push({ id: "p-lat", msg: t("e_lat") });
+      if (g("p-lon") && !(isFinite(lon) && Math.abs(lon) <= 180)) errs.push({ id: "p-lon", msg: t("e_lon") });
+      const foto = document.getElementById("p-foto").files[0]; if (foto && foto.size > 300 * 1024) errs.push({ id: "p-foto", msg: t("e_photo_big") });
+      const lines = g("p-ses") ? g("p-ses").split(/\n/).map(x => x.trim()).filter(Boolean) : []; const list = [];
+      lines.forEach((ln, i) => { const m = /^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})\s+(\d{1,3})$/.exec(ln); if (!m || isNaN(new Date(m[1] + "T" + m[2])) || parseInt(m[3], 10) < 1) errs.push({ id: "p-ses", msg: t("e_ses") + (i + 1) }); else list.push({ fecha: m[1], hora: m[2], aforo: parseInt(m[3], 10) }); });
+      const order = ["p-tes", "p-ten", "p-lat", "p-lon", "p-des", "p-den", "p-esp", "p-een", "p-foto", "p-altes", "p-alten", "p-ses"]; errs.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+      if (!showErrors(form, errs)) return;
+      const nw = form.dataset.id === "new"; const lns = v => v.split(/\n/).map(x => x.trim()).filter(Boolean);
+      const o = nw ? { id: "pt-" + slug(g("p-ten") || g("p-tes")) + "-" + (db.points.length + 1), activa: true, hue: Math.floor(Math.random() * 360), aforo: 8, salidas: [] } : getPoint(form.dataset.id);
+      Object.assign(o, { titulo: { es: g("p-tes"), en: g("p-ten") }, lat, lon, desc: { es: g("p-des"), en: g("p-den") }, especies: { es: lns(g("p-esp")), en: lns(g("p-een")) }, alt: { es: g("p-altes"), en: g("p-alten") }, salidas: assignIds(nw ? [] : o.salidas, list) });
+      if (nw) db.points.push(o);
+      save(); ui.admin.point = null; ui.msg = t("it_saved"); render({ silent: true }); live(t("it_saved")); const h = $("#h1"); if (h) h.focus();
+    }
+    /* ----- Restaurantes y eventos (alta/edición) ----- */
+    function itemList(kind) {
+      const isR = kind === "rest";
+      const list = isR ? db.restaurants : db.events.slice().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+      const rows = list.map(x => {
+        const nm = isR ? x.nombre : tl(x.titulo);
+        return `<tr><th scope="row">${esc(nm)}</th><td>${esc(isR ? tl(x.cocina) : fmtDT(x))}</td><td>${esc(isR ? x.direccion : x.lugar)}</td><td><span class="badge ${x.activo ? "b-ok" : "b-full"}">${esc(x.activo ? t("st_active") : t("st_inactive"))}</span></td>
+    <td><div class="row"><button class="btn sec" type="button" data-action="item-edit" data-kind="${kind}" data-id="${x.id}" aria-label="${esc(t("st_edit_aria", nm))}">${esc(t("st_edit"))}</button>
+    <button class="btn ${x.activo ? "danger" : "sec"}" type="button" data-action="item-toggle" data-kind="${kind}" data-id="${x.id}" aria-label="${esc(t(x.activo ? "st_off_aria" : "st_on_aria", nm))}">${esc(x.activo ? t("st_off") : t("st_on"))}</button></div></td></tr>`;
+      }).join("");
+      return `<p><button class="btn" type="button" data-action="item-new" data-kind="${kind}">+ ${esc(t(isR ? "st_new_rest" : "st_new_ev"))}</button></p><div class="tablewrap"><table><caption class="sr-only">${esc(t(isR ? "st_tab_rest" : "st_tab_ev"))}</caption>
+  <thead><tr><th scope="col">${esc(t(isR ? "th_name2" : "th_event"))}</th><th scope="col">${esc(t(isR ? "th_cuisine" : "th_date"))}</th><th scope="col">${esc(t(isR ? "rest_addr" : "th_place"))}</th><th scope="col">${esc(t("th_state"))}</th><th scope="col">${esc(t("th_actions"))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    function itemForm(kind) {
+      const isR = kind === "rest"; const id = ui.admin.item.id; const nw = id === "new";
+      const x = nw ? (isR ? { nombre: "", cocina: { es: "", en: "" }, desc: { es: "", en: "" }, direccion: "", tel: "", horario: "" } : { titulo: { es: "", en: "" }, fecha: "", hora: "", lugar: "", desc: { es: "", en: "" } }) : (isR ? db.restaurants : db.events).find(z => z.id === id);
+      const inp = (i, l, v, type = "text") => field(i, l, `<input id="${i}" type="${type}" value="${esc(v)}" aria-describedby="${i}-e" required aria-required="true">`);
+      const ta = (i, l, v) => field(i, l, `<textarea id="${i}" aria-describedby="${i}-e" required aria-required="true">${esc(v)}</textarea>`);
+      const fields = isR ?
+        inp("i-nom", t("it_name"), x.nombre) + inp("i-ces", t("it_cuisine_es"), x.cocina.es) + inp("i-cen", t("it_cuisine_en"), x.cocina.en) + ta("i-des", t("st_desc_es"), x.desc.es) + ta("i-den", t("st_desc_en"), x.desc.en) + inp("i-dir", t("it_addr"), x.direccion) + inp("i-tel", t("it_tel"), x.tel, "tel") + inp("i-hor", t("it_hours"), x.horario)
+        : inp("i-tes", t("st_title_es"), x.titulo.es) + inp("i-ten", t("st_title_en"), x.titulo.en) + inp("i-fec", t("ev_date"), x.fecha, "date") + inp("i-hor", t("ev_time"), x.hora, "time") + inp("i-lug", t("ev_place"), x.lugar) + ta("i-des", t("st_desc_es"), x.desc.es) + ta("i-den", t("st_desc_en"), x.desc.en);
+      return `<div id="errsum" class="errsum" role="alert" tabindex="-1" hidden></div>
+  <form class="panel" id="itf" data-kind="${kind}" data-id="${esc(id)}" novalidate><h2 id="h-rf" tabindex="-1">${esc(t(isR ? (nw ? "st_form_rest_new" : "st_form_rest_edit") : (nw ? "st_form_ev_new" : "st_form_ev_edit")))}</h2>${fields}
+  <div class="row"><button class="btn" type="submit">${esc(t("it_save"))}</button><button class="btn sec" type="button" data-action="item-cancel">${esc(t("st_cancel"))}</button></div></form>`;
+    }
+    function adminBook() {
+      const a = ui.admin; const rs = db.routes.filter(r => r.restringida).concat(db.points);
+      if (!a.bRuta) a.bRuta = rs[0] ? rs[0].id : "";
+      const r = getRoute(a.bRuta) || rs[0];
+      const deps = r ? r.salidas : [];
+      let list = db.reservations.filter(x => x.rutaId === r.id && x.estado === "Confirmada" && (!a.bSalida || x.salidaId === a.bSalida));
+      const rows = list.map(x => { const s = r.salidas.find(z => z.id === x.salidaId); return `<tr><th scope="row">${esc(x.nombre)}</th><td>${esc(maskDni(x.dni))}</td><td>${esc(x.tel)}</td><td>${esc(x.email)}</td><td>${esc(s ? fmtDT(s) : "")}</td><td>${x.plazas}</td></tr>`; }).join("");
+      const total = list.reduce((n, x) => n + x.plazas, 0);
+      return `<div class="panel"><div class="row" style="align-items:flex-end">
+   <div class="field"><label for="b-ruta">${esc(t("st_b_route"))}</label><select id="b-ruta">${rs.map(x => `<option value="${x.id}" ${x.id === r.id ? "selected" : ""}>${esc(tl(x.titulo))}</option>`).join("")}</select></div>
+   <div class="field"><label for="b-sal">${esc(t("st_b_dep"))}</label><select id="b-sal"><option value="">${esc(t("st_b_all"))}</option>${deps.map(s => `<option value="${s.id}" ${a.bSalida === s.id ? "selected" : ""}>${esc(fmtDT(s))}</option>`).join("")}</select></div></div>
+   <p class="hint">${esc(t("st_b_note"))}</p>
+   <h2 style="font-size:1.2rem">${esc(t("st_b_list"))} (${total})</h2>
+   ${list.length ? `<div class="tablewrap"><table><caption class="sr-only">${esc(t("st_b_list"))}</caption><thead><tr><th scope="col">${esc(t("th_name"))}</th><th scope="col">${esc(t("th_dni"))}</th><th scope="col">${esc(t("th_phone"))}</th><th scope="col">${esc(t("th_email"))}</th><th scope="col">${esc(t("th_date"))}</th><th scope="col">${esc(t("th_seats"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p style="margin-top:1rem"><button class="btn sec" type="button" data-action="export">${esc(t("st_export"))}</button></p>
+   ${a.exportCsv ? `<div class="field"><label for="csv">${esc(t("st_csv_h"))}</label><textarea id="csv" class="mono" readonly rows="6">${esc(a.exportCsv)}</textarea><p><button class="btn" type="button" data-action="copycsv">${esc(t("st_copy"))}</button></p></div>` : ""}`
+          : `<p>${esc(t("st_b_none"))}</p>`}</div>`;
+    }
+
+    function viewSim() {
+      const mx = db.settings.maxPlazas;
+      return {
+        title: t("t_sim"), html: `<h1 id="h1" tabindex="-1">${esc(t("sim_h"))}</h1><p>${esc(t("sim_p"))}</p>
+  <div id="sim-msg" role="status" class="notice ok" hidden></div>
+  <form class="panel" id="sim" novalidate>
+   <div class="field"><label for="s-max">${esc(t("sim_max"))}</label><input id="s-max" type="number" min="1" max="20" value="${mx}" style="max-width:8rem"></div>
+   <button class="btn danger" type="button" data-action="reset">${esc(t("sim_reset"))}</button></form>
+  <section class="panel"><h2>${esc(t("sim_pend"))}</h2><ul>${I18N[lang].sim_list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`
+      };
+    }
+    function viewLegal(kind) {
+      const h = kind === "a11y" ? "a11y_h" : "priv_h"; const p = I18N[lang][kind === "a11y" ? "a11y_p" : "priv_p"];
+      return { title: t(kind === "a11y" ? "t_a11y" : "t_priv"), html: `<h1 id="h1" tabindex="-1">${esc(t(h))}</h1><div class="panel">${p.map(x => `<p>${esc(x.trim())}</p>`).join("")}</div>` };
+    }
+
+    /* ---------- Mapas (Leaflet + mapas base del IGN) ----------
+       Se carga Leaflet desde CDN solo si hay conexión. Si no se puede (sin red, o
+       entorno bloqueado como esta vista previa) se muestra un esquema en SVG.   */
+    const LEAFLET_CSS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";
+    const LEAFLET_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
+    const IGN_TILES = "https://www.ign.es/wmts/mapa-raster?request=getTile&layer=MTN&TileMatrixSet=GoogleMapsCompatible&format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}";
+    const IGN_ATTR = "CC BY 4.0 scne.es. Sistema Geográfico Nacional IGN";
+    let mapJobs = [], renderSeq = 0, leafletP = null;
+    function ensureLeaflet() {
+      if (window.L) return Promise.resolve();
+      if (leafletP) return leafletP;
+      const load = (el) => new Promise((res, rej) => { el.onload = res; el.onerror = () => rej(new Error("load")); document.head.appendChild(el); });
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = LEAFLET_CSS;
+      const js = document.createElement("script"); js.src = LEAFLET_JS;
+      const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 7000));
+      leafletP = Promise.race([Promise.all([load(css), load(js)]), timeout]).then(() => { if (!window.L) throw new Error("noL"); }).catch(e => { leafletP = null; throw e; });
+      return leafletP;
+    }
+    function mapBox(id, fallbackHtml, cfg) {
+      mapJobs.push(Object.assign({ id }, cfg));
+      return `<div class="mapbox" id="mb-${id}"><div class="map-fb">${fallbackHtml}<p class="hint map-note" hidden>${esc(t("map_offline"))}</p></div>
+  <div class="map-live" id="ml-${id}" hidden role="region" aria-label="${esc(cfg.label)}"></div><p class="hint map-hint" hidden>${esc(t("map_zoom_hint"))}</p></div>`;
+    }
+    function initMaps() {
+      if (!mapJobs.length) return; const jobs = mapJobs.slice(), seq = renderSeq;
+      ensureLeaflet().then(() => { if (seq === renderSeq) jobs.forEach(drawMap); })
+        .catch(() => { if (seq !== renderSeq) return; jobs.forEach(j => { const n = document.querySelector("#mb-" + j.id + " .map-note"); if (n) n.hidden = false; }); });
+    }
+    function drawMap(j) {
+      const box = document.getElementById("ml-" + j.id); if (!box || box._map) return;
+      const wrap = document.getElementById("mb-" + j.id), fb = wrap.querySelector(".map-fb"), hint = wrap.querySelector(".map-hint");
+      fb.hidden = true; box.hidden = false; if (hint) hint.hidden = false; box.style.height = (j.h || 340) + "px";
+      const map = L.map(box, { scrollWheelZoom: false }); box._map = map;
+      const layer = L.tileLayer(IGN_TILES, { maxZoom: 18, attribution: IGN_ATTR }).addTo(map);
+      const pts = [];
+      (j.markers || []).forEach(m => {
+        const icon = L.divIcon({ className: "ac-pin ac-pin-" + m.kind, html: '<span aria-hidden="true">' + m.glyph + '</span>', iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -16] });
+        const mk = L.marker([m.lat, m.lon], { icon, title: m.title, alt: m.title, keyboard: true }).addTo(map);
+        mk.bindPopup(m.href ? '<a href="' + m.href + '">' + esc(m.title) + '</a>' : esc(m.title)); pts.push([m.lat, m.lon]);
+      });
+      if (j.track) { const ll = j.track.map(q => [q[0], q[1]]); L.polyline(ll, { color: "#0b3c5d", weight: 5, opacity: .9 }).addTo(map); ll.forEach(q => pts.push(q)); }
+      if (pts.length === 1) map.setView(pts[0], 14); else map.fitBounds(pts, { padding: [30, 30], maxZoom: 15 });
+      let ok = 0, bad = 0; layer.on("tileload", () => { ok++; }); layer.on("tileerror", () => { bad++; if (bad >= 4 && ok === 0) { map.remove(); box._map = null; box.hidden = true; if (hint) hint.hidden = true; fb.hidden = false; const n = fb.querySelector(".map-note"); if (n) n.hidden = false; } });
+    }
+    function locatorSvg(items, activeId) {
+      const W = 640, H = 300, P = 48;
+      const lat0 = items.reduce((a, i) => a + i.lat, 0) / items.length, k = Math.cos(lat0 * Math.PI / 180);
+      const xs = items.map(i => i.lon * k), ys = items.map(i => -i.lat);
+      const mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
+      const dx = mxx - mnx, dy = mxy - mny; const sc = Math.min(dx ? (W - 2 * P - 120) / dx : Infinity, dy ? (H - 2 * P) / dy : Infinity); const S = isFinite(sc) ? sc : 0;
+      const pos = items.map((i, n) => [(W - dx * S) / 2 + (xs[n] - mnx) * S - (items.length > 1 ? 40 : 0), (H - dy * S) / 2 + (ys[n] - mny) * S]);
+      const label = t("map_fb") + ": " + items.map(i => i.title + " (" + fmtCoord(i.lat, i.lon) + ")").join("; ");
+      return `<svg class="trk" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#eef3f6"/>
+   <g stroke="#cfdbe3">${[1, 2, 3].map(i => `<line x1="${i * W / 4}" y1="0" x2="${i * W / 4}" y2="${H}"/>`).join("")}${[1, 2].map(i => `<line x1="0" y1="${i * H / 3}" x2="${W}" y2="${i * H / 3}"/>`).join("")}</g>
+   ${items.map((it, n) => `<circle cx="${pos[n][0].toFixed(1)}" cy="${pos[n][1].toFixed(1)}" r="${it.id === activeId ? 12 : 9}" fill="${it.id === activeId ? "#0b5d57" : "#fff"}" stroke="#0b5d57" stroke-width="3"/><text x="${(pos[n][0] + 16).toFixed(1)}" y="${(pos[n][1] + 5).toFixed(1)}" font-size="14" font-weight="${it.id === activeId ? 700 : 400}" fill="#14202b">${esc(it.title)}</text>`).join("")}
+   <text x="12" y="${H - 10}" font-size="13" fill="#46566a">N ↑</text></svg>`;
+    }
+
+    /* ---------- Router ---------- */
+    let currentRouteKey = "";
+    function parseHash() {
+      const h = (location.hash || "#inicio").slice(1) || "inicio";
+      let m = /^ruta-(.+?)(-reservar)?$/.exec(h);
+      if (m) return { name: "ruta", id: m[1], focusForm: !!m[2] };
+      m = /^punto-(.+?)(-reservar)?$/.exec(h);
+      if (m) return { name: "punto", id: m[1], focusForm: !!m[2] };
+      return { name: h };
+    }
+    function render(opts = {}) {
+      mapJobs = []; renderSeq++;
+      const p = parseHash(); let v; if (p.name !== "reservas") ui.bq = bqInit();
+      switch (p.name) {
+        case "inicio": v = viewInicio(); break; case "rutas": v = viewRutas(); break; case "ruta": v = viewRuta(p.id, p.focusForm); break;
+        case "agenda": v = viewAgenda(); break; case "aves": v = viewAves(); break; case "punto": v = viewPunto(p.id, p.focusForm); break; case "reservas": v = viewReservas(); break; case "gastronomia": v = viewGastro(); break; case "personal": v = viewPersonal(); break;
+        case "simulacion": v = viewSim(); break; case "accesibilidad": v = viewLegal("a11y"); break; case "privacidad": v = viewLegal("priv"); break;
+        default: v = { title: t("nf_h"), html: `<h1 id="h1" tabindex="-1">${esc(t("nf_h"))}</h1><p>${esc(t("nf_p"))}</p><a class="btn" href="#inicio">${esc(t("nav_home"))}</a>` };
+      }
+      $("#contenido").innerHTML = v.html; initMaps();
+      document.title = v.title + " · Alto Campoo";
+      chrome(p);
+      if (opts.keepFocus) return;
+      const key = p.name + (p.id || "");
+      const target = (v.focusForm && $("#h-bk")) || $("#h1");
+      if (target) { if (v.focusForm && $("#reservar")) $("#reservar").scrollIntoView(); if (!opts.silent) { target.focus({ preventScroll: !!v.focusForm }); } }
+      if (!v.focusForm && !opts.silent) window.scrollTo(0, 0);
+      currentRouteKey = key;
+    }
+    function chrome(p) {
+      document.documentElement.lang = lang;
+      $("#skip").textContent = t("skip");
+      $("#banner").innerHTML = esc(t("banner")) + " <a href=\"#simulacion\">" + esc(t("banner_link")) + "</a>";
+      $("#brand-sub").textContent = t("sub");
+      const open = $("#nav-main").classList.contains("open");
+      $("#btn-menu").textContent = open ? t("menu_close") : t("menu");
+      $("#nav-main").setAttribute("aria-label", t("nav_label"));
+      const cur = p.name === "ruta" ? "rutas" : p.name === "punto" ? "aves" : p.name;
+      $("#nav-list").innerHTML = NAV.map(([h, k]) => `<li><a href="#${h}" ${cur === h ? 'aria-current="page"' : ""}>${esc(t(k))}</a></li>`).join("");
+      $("#lang").innerHTML = `<button type="button" id="btn-lang" lang="${lang === "es" ? "en" : "es"}" aria-label="${esc(t("lang_aria"))}">${esc(t("lang_to"))}</button>`;
+      $("#foot").innerHTML = `<span>${esc(t("foot_txt"))}</span><a href="#accesibilidad">${esc(t("foot_a11y"))}</a><a href="#privacidad">${esc(t("foot_priv"))}</a><a href="#simulacion">${esc(t("foot_sim"))}</a>`;
+    }
+    window.addEventListener("hashchange", () => { $("#nav-main").classList.remove("open"); render(); });
+
+    /* ---------- Diálogo accesible ---------- */
+    let opener = null;
+    function dialog(html) {
+      const d = $("#dlg"); opener = document.activeElement; $("#dlg-body").innerHTML = html;
+      try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+      const f = $("#dlg-title"); if (f) { f.setAttribute("tabindex", "-1"); f.focus(); }
+    }
+    $("#dlg").addEventListener("close", () => { if (opener && document.contains(opener)) opener.focus(); });
+    const closeDlg = () => { const d = $("#dlg"); try { d.close(); } catch (e) { d.removeAttribute("open"); } };
+
+    /* ---------- Errores de formulario ---------- */
+    function showErrors(form, errs, summaryId = "errsum") {
+      form.querySelectorAll(".err").forEach(e => e.textContent = "");
+      form.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
+      const sum = document.getElementById(summaryId);
+      if (!errs.length) { if (sum) { sum.hidden = true; sum.innerHTML = ""; } return true; }
+      errs.forEach(e => { const el = document.getElementById(e.id); const m = document.getElementById(e.id + "-e"); if (m) m.textContent = e.msg; if (el) el.setAttribute("aria-invalid", "true"); });
+      sum.innerHTML = `<h2>${esc(t("bk_errors"))}</h2><p>${esc(t("bk_errors_n", errs.length))}</p><ul>${errs.map(e => `<li><a href="#" data-focus="${e.id}">${esc(e.msg)}</a></li>`).join("")}</ul>`;
+      sum.hidden = false; sum.focus();
+      return false;
+    }
+
+    /* ---------- Lógica de reserva ---------- */
+    function submitBooking(form) {
+      const r = getRoute(form.dataset.ruta); const v = n => (form.elements[n].value || "").trim(); const errs = [];
+      if (v("web")) { errs.push({ id: "f-nombre", msg: t("e_bot") }); return showErrors(form, errs); }
+      const salida = v("salida"), plazas = parseInt(v("plazas"), 10), nombre = v("nombre"), dni = v("dni").toUpperCase(), tel = v("tel").replace(/[\s.-]/g, ""), email = v("email");
+      const req = (id, val, label) => { if (!val) { errs.push({ id, msg: t("e_req", label.replace(" *", "")) }); return false; } return true; };
+      req("f-salida", salida, t(form.dataset.kind === "punto" ? "f_jornada" : "f_salida")); req("f-plazas", Number.isFinite(plazas) ? "x" : "", t("f_plazas")); req("f-nombre", nombre, t("f_nombre"));
+      if (req("f-dni", dni, t("f_dni"))) { const c = dniOk(dni); if (c === "fmt") errs.push({ id: "f-dni", msg: t("e_dni_fmt") }); else if (c === "letter") errs.push({ id: "f-dni", msg: t("e_dni_letter") }); }
+      if (req("f-tel", tel, t("f_tel")) && !/^\+?\d{9,13}$/.test(tel)) errs.push({ id: "f-tel", msg: t("e_tel") });
+      if (req("f-email", email, t("f_email")) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errs.push({ id: "f-email", msg: t("e_email") });
+      if (!form.elements.consent.checked) errs.push({ id: "f-consent", msg: t("e_consent") });
+      const mx = db.settings.maxPlazas;
+      if (salida && Number.isFinite(plazas)) {
+        const s = r.salidas.find(x => x.id === salida);
+        if (plazas < 1 || plazas > mx) errs.push({ id: "f-plazas", msg: t("e_max", mx) });
+        else if (s) {
+          const f = freeSeats(r, s); /* se recalcula en el momento de enviar (RNF-18) */
+          if (f === 0) errs.push({ id: "f-salida", msg: t("e_full") }); else if (plazas > f) errs.push({ id: "f-plazas", msg: t("e_over", f) });
+          if (db.reservations.some(x => x.rutaId === r.id && x.salidaId === s.id && x.dni === dni && x.estado === "Confirmada")) errs.push({ id: "f-dni", msg: t("e_dup") });
+        }
+      }
+      // orden de aparición en el formulario
+      const order = ["f-salida", "f-plazas", "f-nombre", "f-dni", "f-tel", "f-email", "f-consent"]; errs.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+      if (!showErrors(form, errs)) return;
+      db.seq++; const b = { id: "AC-" + db.seq, rutaId: r.id, salidaId: salida, dni, nombre, plazas, tel, email, estado: "Confirmada", creada: new Date().toISOString() };
+      db.reservations.push(b); save(); ui.lastBooking = b;
+      const sec = $("#reservar"); sec.innerHTML = viewConfirm(b);
+      $("#dep-body").innerHTML = depRows(r);
+      const s = r.salidas.find(x => x.id === salida);
+      live(t("ok_live", `${tl(r.titulo)}, ${fmtDT(s)}, ${plazas}`)); $("#h-ok").focus();
+    }
+
+    /* ---------- Consulta por DNI con límite de intentos (RNF-17) ---------- */
+    function attempts() { try { return JSON.parse(sess.get("ac_att") || "[]"); } catch (e) { return []; } }
+    function rateCheck() {   /* máx. 5 envíos de código por minuto (RNF-17); devuelve segundos de espera o 0 */
+      const now = Date.now(); const att = attempts().filter(x => now - x < 60000);
+      if (att.length >= 5) return Math.ceil((60000 - (now - att[0])) / 1000);
+      att.push(now); sess.set("ac_att", JSON.stringify(att)); return 0;
+    }
+    function issueCode(dni, email) {
+      const b = ui.bq; const match = db.reservations.some(x => x.dni === dni && x.email.toLowerCase() === email);
+      Object.assign(b, { dni, email, tries: 0, code: null, mail: null, blocked: 0 });
+      if (match) { b.code = String(Math.floor(100000 + Math.random() * 900000)); b.expires = Date.now() + CODE_MIN * 60000; b.mail = { to: email, code: b.code }; }
+    }
+    function goCodeStep(msg) { ui.bq.step = "code"; render({ silent: true }); live(msg); const h = $("#h-code"); if (h) h.focus(); }
+    function submitQuery(form) {
+      const dni = (form.elements.dni.value || "").trim().toUpperCase(); const email = (form.elements.email.value || "").trim().toLowerCase(); const errs = [];
+      if (!dni) errs.push({ id: "q-dni", msg: t("e_req", t("f_dni").replace(" *", "")) }); else { const c = dniOk(dni); if (c === "fmt") errs.push({ id: "q-dni", msg: t("e_dni_fmt") }); else if (c === "letter") errs.push({ id: "q-dni", msg: t("e_dni_letter") }); }
+      if (!email) errs.push({ id: "q-email", msg: t("e_req", t("bq_email").replace(" *", "")) }); else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errs.push({ id: "q-email", msg: t("e_email") });
+      if (!showErrors(form, errs)) return;
+      const wait = rateCheck(); ui.bq.dni = dni; ui.bq.email = email;
+      if (wait) { ui.bq.blocked = wait; render({ silent: true }); live(t("bq_blocked", wait)); return; }
+      issueCode(dni, email); goCodeStep(t("bq_sent", maskEmail(email), CODE_MIN));
+    }
+    function submitCode(form) {
+      const b = ui.bq; const v = (form.elements.code.value || "").trim(); const errs = [];
+      if (!v) errs.push({ id: "q-code", msg: t("e_code_req") }); else if (!/^\d{6}$/.test(v)) errs.push({ id: "q-code", msg: t("e_code_fmt") });
+      if (!showErrors(form, errs)) return;
+      if (b.code && Date.now() > b.expires) { b.code = null; showErrors(form, [{ id: "q-code", msg: t("e_code_exp") }]); return; }
+      if (b.code && v === b.code) {
+        b.code = null; b.mail = null; b.step = "results";
+        b.results = db.reservations.filter(x => x.dni === b.dni && x.email.toLowerCase() === b.email);
+        render({ silent: true }); live(t("bq_verified_live") + " " + (b.results.length ? t("bq_found", b.results.length, maskDni(b.dni)) : t("bq_none")));
+        const h = $("#h-res") || $("#bq-out"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } return;
+      }
+      b.tries++;
+      if (b.tries >= CODE_TRIES) { b.code = null; showErrors(form, [{ id: "q-code", msg: t("e_code_lock") }]); }
+      else showErrors(form, [{ id: "q-code", msg: t("e_code_bad", CODE_TRIES - b.tries) }]);
+    }
+    /* ---------- Administración: guardar ruta ---------- */
+    function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "ruta"; }
+    async function saveRoute(form) {
+      const g = id => (document.getElementById(id).value || "").trim(); const errs = [];
+      const nw = form.dataset.id === "new";
+      const restr = document.getElementById("a-restr").checked; const cap = parseInt(g("a-cap"), 10);
+      [["a-tes", "st_title_es"], ["a-ten", "st_title_en"], ["a-des", "st_desc_es"], ["a-den", "st_desc_en"], ["a-altes", "st_alt_es"], ["a-alten", "st_alt_en"]].forEach(([id, k]) => { if (!g(id)) errs.push({ id, msg: t("e_req", t(k).replace(" *", "")) }); });
+      if (restr && !(cap > 0)) errs.push({ id: "a-cap", msg: t("e_cap") });
+      const foto = document.getElementById("a-foto").files[0]; if (foto && foto.size > 300 * 1024) errs.push({ id: "a-foto", msg: t("e_photo_big") });
+      const gf = document.getElementById("a-gpx").files[0]; let track = null;
+      if (gf) { if (gf.size > 2 * 1024 * 1024) errs.push({ id: "a-gpx", msg: t("e_gpx_big") }); else { try { track = parseGpx(await gf.text()); } catch (e) { errs.push({ id: "a-gpx", msg: t("e_gpx_bad") }); } } }
+      else if (nw) errs.push({ id: "a-gpx", msg: t("e_gpx_req") });
+      const lines = g("a-dep") ? g("a-dep").split(/\n/).map(x => x.trim()).filter(Boolean) : []; const salidas = [];
+      lines.forEach((ln, i) => { const m = /^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})$/.exec(ln); if (!m || isNaN(new Date(m[1] + "T" + m[2]))) errs.push({ id: "a-dep", msg: t("e_dep") + (i + 1) }); else salidas.push({ id: "s" + (i + 1), fecha: m[1], hora: m[2] }); });
+      const order = ["a-tes", "a-ten", "a-cap", "a-des", "a-den", "a-gpx", "a-foto", "a-altes", "a-alten", "a-dep"]; errs.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+      if (!showErrors(form, errs)) return;
+      const tipo = g("a-tipo");
+      const base = nw ? { id: slug(g("a-ten") || g("a-tes")) + "-" + (db.routes.length + 1), activa: true, hue: Math.floor(Math.random() * 360), url: MAP_URL } : getRoute(form.dataset.id);
+      Object.assign(base, { tipo, adaptada: tipo === "pie" && document.getElementById("a-adap").checked, restringida: restr, aforo: restr ? cap : 0, titulo: { es: g("a-tes"), en: g("a-ten") }, desc: { es: g("a-des"), en: g("a-den") }, alt: { es: g("a-altes"), en: g("a-alten") }, salidas: restr ? assignIds(nw ? [] : base.salidas, salidas) : [] });
+      if (track) base.track = track;
+      if (nw) db.routes.push(base);
+      save(); ui.admin.editing = null; ui.msg = t("st_saved"); render({ silent: true }); live(t("st_saved")); const h = $("#h1"); if (h) h.focus();
+    }
+    function saveItem(form) {
+      const kind = form.dataset.kind, isR = kind === "rest"; const g = id => (document.getElementById(id).value || "").trim(); const errs = [];
+      const need = isR ? [["i-nom", "it_name"], ["i-ces", "it_cuisine_es"], ["i-cen", "it_cuisine_en"], ["i-des", "st_desc_es"], ["i-den", "st_desc_en"], ["i-dir", "it_addr"], ["i-tel", "it_tel"], ["i-hor", "it_hours"]]
+        : [["i-tes", "st_title_es"], ["i-ten", "st_title_en"], ["i-fec", "ev_date"], ["i-hor", "ev_time"], ["i-lug", "ev_place"], ["i-des", "st_desc_es"], ["i-den", "st_desc_en"]];
+      need.forEach(([id, k]) => { if (!g(id)) errs.push({ id, msg: t("e_req", t(k).replace(" *", "")) }); });
+      if (!isR) { if (g("i-fec") && !/^\d{4}-\d{2}-\d{2}$/.test(g("i-fec"))) errs.push({ id: "i-fec", msg: t("e_date") }); if (g("i-hor") && !/^\d{2}:\d{2}$/.test(g("i-hor"))) errs.push({ id: "i-hor", msg: t("e_time") }); }
+      if (!showErrors(form, errs)) return;
+      const list = isR ? db.restaurants : db.events; const nw = form.dataset.id === "new";
+      const o = nw ? { id: (isR ? "r" : "e") + Date.now().toString(36), activo: true } : list.find(z => z.id === form.dataset.id);
+      if (isR) Object.assign(o, { nombre: g("i-nom"), cocina: { es: g("i-ces"), en: g("i-cen") }, desc: { es: g("i-des"), en: g("i-den") }, direccion: g("i-dir"), tel: g("i-tel"), horario: g("i-hor") });
+      else Object.assign(o, { titulo: { es: g("i-tes"), en: g("i-ten") }, fecha: g("i-fec"), hora: g("i-hor"), lugar: g("i-lug"), desc: { es: g("i-des"), en: g("i-den") } });
+      if (nw) list.push(o);
+      save(); ui.admin.item = null; ui.msg = t("it_saved"); render({ silent: true }); live(t("it_saved")); const h = $("#h1"); if (h) h.focus();
+    }
+    function toCsv() {
+      const a = ui.admin; const r = getRoute(a.bRuta); const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+      const rows = db.reservations.filter(x => x.rutaId === r.id && x.estado === "Confirmada" && (!a.bSalida || x.salidaId === a.bSalida));
+      return [["Codigo", "Nombre", "DNI", "Telefono", "Email", "Salida", "Plazas"].map(q).join(",")].concat(rows.map(x => { const s = r.salidas.find(z => z.id === x.salidaId); return [x.id, x.nombre, maskDni(x.dni), x.tel, x.email, s ? s.fecha + " " + s.hora : "", x.plazas].map(q).join(","); })).join("\n");
+    }
+
+    /* ---------- Eventos ---------- */
+    document.addEventListener("click", e => {
+      const f = e.target.closest("[data-focus]"); if (f) { e.preventDefault(); const el = document.getElementById(f.dataset.focus); if (el) { el.focus(); } return; }
+      const flt = e.target.closest("[data-filter]"); if (flt) { ui.filters.tipo = flt.dataset.filter; ui.filters.restr = "todas"; ui.filters.adap = false; }
+      if (e.target.closest("#btn-lang")) { lang = lang === "es" ? "en" : "es"; store.set("ac_lang", lang); render({ keepFocus: true }); live(lang === "es" ? "Idioma cambiado a español." : "Language changed to English."); const b = $("#btn-lang"); if (b) b.focus(); return; }
+      if (e.target.closest("#btn-menu")) { const n = $("#nav-main"); n.classList.toggle("open"); const o = n.classList.contains("open"); $("#btn-menu").setAttribute("aria-expanded", o); $("#btn-menu").textContent = o ? t("menu_close") : t("menu"); return; }
+      const b = e.target.closest("[data-action]"); if (!b) return; const act = b.dataset.action;
+      if (act === "leave") { dialog(`<h2 id="dlg-title">${esc(t("leave_h"))}</h2><p>${esc(t("leave_p", b.dataset.url))}</p><div class="row"><a class="btn" href="${esc(b.dataset.url)}" target="_blank" rel="noopener noreferrer" data-action="close">${esc(t("leave_ok"))}<span class="sr-only"> (${lang === "en" ? "opens in a new tab" : "se abre en una pestaña nueva"})</span></a><button class="btn sec" type="button" data-action="close">${esc(t("cancel"))}</button></div>`); }
+      else if (act === "close") { closeDlg(); }
+      else if (act === "again") { render({ silent: true }); const r = parseHash(); const h = $("#h-bk"); if (h) h.focus(); }
+      else if (act === "cancel") { const id = b.dataset.id; dialog(`<h2 id="dlg-title">${esc(t("bq_cancel_h"))}</h2><p>${esc(t("bq_cancel_p"))}</p><div class="row"><button class="btn danger" type="button" data-action="cancel-yes" data-id="${esc(id)}">${esc(t("bq_cancel_ok"))}</button><button class="btn sec" type="button" data-action="close">${esc(t("bq_keep"))}</button></div>`); opener = b; }
+      else if (act === "cancel-yes") { const x = db.reservations.find(z => z.id === b.dataset.id); if (x) { x.estado = "Cancelada"; save(); } closeDlg(); ui.bq.results = db.reservations.filter(z => z.dni === ui.bq.dni && z.email.toLowerCase() === ui.bq.email); $("#bq-out").innerHTML = bqResults(); opener = $("#h-res"); if (opener) { opener.setAttribute("tabindex", "-1"); } live(t("bq_cancelled_live")); if (opener) opener.focus(); }
+      else if (act === "logout") { sess.del("ac_role"); ui.admin = { tab: "routes", editing: null, item: null, point: null, exportCsv: "", bRuta: "", bSalida: "" }; ui.msg = ""; render(); }
+      else if (act === "bq-resend") { const wait = rateCheck(); if (wait) { ui.bq.blocked = wait; render({ silent: true }); live(t("bq_blocked", wait)); const h = $("#h-code"); if (h) h.focus(); } else { issueCode(ui.bq.dni, ui.bq.email); goCodeStep(t("bq_resent_live")); } }
+      else if (act === "bq-change") { const d = ui.bq.dni, m = ui.bq.email; ui.bq = bqInit(); ui.bq.dni = d; ui.bq.email = m; render({ silent: true }); const f = $("#q-dni"); if (f) f.focus(); }
+      else if (act === "bq-new") { ui.bq = bqInit(); render({ silent: true }); const f = $("#q-dni"); if (f) f.focus(); }
+      else if (act === "gpx") { const r = getRoute(b.dataset.id); try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([toGpx(r)], { type: "application/gpx+xml" })); a.download = r.id + ".gpx"; document.body.appendChild(a); a.click(); a.remove(); } catch (err) { } }
+      else if (act === "pt-new" || act === "pt-edit") { ui.admin.point = act === "pt-new" ? "new" : b.dataset.id; ui.msg = ""; render({ silent: true }); const h = $("#h-rf"); if (h) h.focus(); }
+      else if (act === "pt-cancel") { ui.admin.point = null; render({ silent: true }); const h = $("#h1"); if (h) h.focus(); }
+      else if (act === "pt-toggle") { const x = getPoint(b.dataset.id); x.activa = !x.activa; save(); ui.msg = t("st_changed"); render({ silent: true }); live(t("st_changed")); const bt = document.querySelector(`[data-action="pt-toggle"][data-id="${x.id}"]`); if (bt) bt.focus(); }
+      else if (act === "item-new" || act === "item-edit") { ui.admin.item = { kind: b.dataset.kind, id: act === "item-new" ? "new" : b.dataset.id }; ui.msg = ""; render({ silent: true }); const h = $("#h-rf"); if (h) h.focus(); }
+      else if (act === "item-cancel") { ui.admin.item = null; render({ silent: true }); const h = $("#h1"); if (h) h.focus(); }
+      else if (act === "item-toggle") { const list = b.dataset.kind === "rest" ? db.restaurants : db.events; const x = list.find(z => z.id === b.dataset.id); x.activo = !x.activo; save(); ui.msg = t("st_changed"); render({ silent: true }); live(t("st_changed")); const bt = document.querySelector(`[data-action="item-toggle"][data-id="${x.id}"]`); if (bt) bt.focus(); }
+      else if (act === "tab") { ui.admin.tab = b.dataset.tab; ui.admin.editing = null; ui.admin.item = null; ui.admin.point = null; ui.msg = ""; render({ silent: true }); const bt = document.querySelector(`[data-tab="${b.dataset.tab}"]`); if (bt) bt.focus(); }
+      else if (act === "new" || act === "edit") { ui.admin.editing = act === "new" ? "new" : b.dataset.id; ui.msg = ""; render({ silent: true }); const h = $("#h-rf"); if (h) h.focus(); }
+      else if (act === "cancel-edit") { ui.admin.editing = null; render({ silent: true }); const h = $("#h1"); if (h) h.focus(); }
+      else if (act === "toggle") { const r = getRoute(b.dataset.id); r.activa = !r.activa; save(); ui.msg = t("st_changed"); render({ silent: true }); live(t("st_changed")); const bt = document.querySelector(`[data-action="toggle"][data-id="${r.id}"]`); if (bt) bt.focus(); }
+      else if (act === "export") { ui.admin.exportCsv = toCsv(); render({ silent: true }); const c = $("#csv"); if (c) c.focus(); }
+      else if (act === "copycsv") { const c = $("#csv"); let ok = false; try { navigator.clipboard.writeText(c.value).then(() => live(t("st_copied")), () => { c.select(); live(t("st_copy_fail")); }); ok = true; } catch (err) { } if (!ok) { c.select(); live(t("st_copy_fail")); } }
+      else if (act === "reset") { db = seed(); save(); ui.bq = bqInit(); sess.del("ac_att"); const m = $("#sim-msg"); m.hidden = false; m.textContent = t("sim_reset_ok"); live(t("sim_reset_ok")); $("#s-max").value = db.settings.maxPlazas; }
+    });
+    document.addEventListener("submit", e => {
+      e.preventDefault(); const f = e.target;
+      if (f.id === "bk") submitBooking(f);
+      else if (f.id === "bq") submitQuery(f);
+      else if (f.id === "bqc") submitCode(f);
+      else if (f.id === "rf") saveRoute(f);
+      else if (f.id === "itf") saveItem(f);
+      else if (f.id === "ptf") savePoint(f);
+      else if (f.id === "login") { sess.set("ac_role", f.elements.role.value); ui.msg = ""; render(); }
+      else if (f.id === "filters") { }
+    });
+    document.addEventListener("change", e => {
+      const el = e.target;
+      if (el.closest("#agfilters")) { ui.agenda = el.value; const a = agendaData(); $("#ag-list").innerHTML = a.html; $("#ag-count").textContent = t("ag_count", a.count); }
+      else if (el.id === "a-tipo") { document.getElementById("a-adap-wrap").hidden = el.value !== "pie"; }
+      else if (el.closest("#filters")) { ui.filters[el.name] = el.type === "checkbox" ? el.checked : el.value; const rc = routeCards(); $("#lista").innerHTML = rc.html; $("#count").textContent = t("results", rc.count); }
+      else if (el.id === "f-salida") { const form = el.form; const r = getRoute(form.dataset.ruta); const s = r.salidas.find(x => x.id === el.value); if (s) { const fr = freeSeats(r, s); live(t("free_n", fr)); const pl = document.getElementById("f-plazas"); pl.max = Math.min(db.settings.maxPlazas, fr); } }
+      else if (el.id === "s-max") { const v = Math.max(1, Math.min(20, parseInt(el.value, 10) || 1)); db.settings.maxPlazas = v; el.value = v; save(); const m = $("#sim-msg"); m.hidden = false; m.textContent = t("sim_saved"); live(t("sim_saved")); }
+      else if (el.id === "b-ruta") { ui.admin.bRuta = el.value; ui.admin.bSalida = ""; ui.admin.exportCsv = ""; render({ silent: true }); $("#b-ruta").focus(); }
+      else if (el.id === "b-sal") { ui.admin.bSalida = el.value; ui.admin.exportCsv = ""; render({ silent: true }); $("#b-sal").focus(); }
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { const n = $("#nav-main"); if (n.classList.contains("open")) { n.classList.remove("open"); $("#btn-menu").setAttribute("aria-expanded", "false"); $("#btn-menu").textContent = t("menu"); $("#btn-menu").focus(); } } });
+
+    render({ silent: true });
+  </script>
+</body>
+
+</html>
